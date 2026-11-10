@@ -1,0 +1,29 @@
+{
+  "purpose": "Exploratory engineering comparison; not the final VKR protocol or a forecasting claim",
+  "meter": "electricity",
+  "version": "cleaned",
+  "year": 2016,
+  "minimum_annual_coverage": 0.9,
+  "site_count": 4,
+  "buildings_per_site": 6,
+  "rows_per_building": 1000,
+  "selection_seed": 20261109,
+  "model_seeds": [11],
+  "selection_rule": "Largest eligible-building counts in 2016, ties alphabetical; buildings by stable seeded SHA256 order; hours sampled without replacement per building",
+  "evaluation": "Leave one selected site out; all rows from each validation building/site excluded from fitting; same 2016 calendar coverage in train and validation",
+  "target_transform": "log1p(kWh), followed by source-training-only standardization inside each method",
+  "prediction_rule": "Invert standardization, clip log prediction below at zero, expm1; retain clipping counts",
+  "numeric_features": ["log_sqm", "hour_sin", "hour_cos", "dow_sin", "dow_cos", "doy_sin", "doy_cos", "airTemperature", "dewTemperature", "windSpeed"],
+  "categorical_features": ["primaryspaceusage"],
+  "weather_policy": "Observed synchronous weather; median imputation within training fold. No forecast weather archive is supplied. Negative wind speed is missing.",
+  "excluded": ["building_id as predictor", "site_id as predictor", "energy intensity and ratings", "target history and lags", "2017 rows", "all water and irrigation readings"],
+  "methods": {
+    "hist_gbdt": {"max_iter": 60, "max_leaf_nodes": 15, "max_bins": 64, "min_samples_leaf": 24, "learning_rate": 0.1},
+    "lightgbm": {"n_estimators": 60, "num_leaves": 15, "max_bin": 64, "min_child_samples": 24, "learning_rate": 0.1, "min_split_gain": 1e-8},
+    "era_control": {"strength": 0.0, "max_iter": 60, "max_leaf_nodes": 15, "max_bins": 64, "min_samples_leaf": 24, "learning_rate": 0.1},
+    "era": {"strength": 1.0, "max_iter": 60, "max_leaf_nodes": 15, "max_bins": 64, "min_samples_leaf": 24, "learning_rate": 0.1},
+    "directional_era": {"strength": 1.0, "max_iter": 60, "max_leaf_nodes": 15, "max_bins": 64, "min_samples_leaf": 24, "learning_rate": 0.1},
+    "anchor_control": {"gamma": 1.0, "num_boost_round": 60, "num_leaves": 15, "max_bin": 64, "min_data_in_leaf": 24, "learning_rate": 0.1},
+    "anchor": {"gamma": 4.0, "num_boost_round": 60, "num_leaves": 15, "max_bin": 64, "min_data_in_leaf": 24, "learning_rate": 0.1}
+  }
+}

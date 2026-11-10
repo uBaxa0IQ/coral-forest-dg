@@ -1,0 +1,31 @@
+{
+  "name": "bdg2_forecast_1h_nested_v1",
+  "cohort": {"meter": "electricity", "minimum_annual_coverage": 0.95, "expected_buildings": 983, "expected_sites": 12},
+  "horizon_hours": 1,
+  "energy_history_features": false,
+  "weather": {"columns": ["airTemperature", "dewTemperature", "windSpeed"], "lag_hours": 1, "rolling_hours": 24, "minimum_rolling_observations": 6},
+  "metadata_numeric": ["log_sqm"],
+  "metadata_categorical": ["primaryspaceusage"],
+  "calendar": ["hour", "dow", "doy"],
+  "inner_windows": [
+    {"name": "2016_Q3", "train_start": "2016-01-01", "train_end_exclusive": "2016-06-30", "validation_start": "2016-07-01", "validation_end_exclusive": "2016-10-01"},
+    {"name": "2016_Q4", "train_start": "2016-01-01", "train_end_exclusive": "2016-09-30", "validation_start": "2016-10-01", "validation_end_exclusive": "2017-01-01"}
+  ],
+  "outer_train": {"start": "2016-01-01", "end_exclusive": "2016-12-31"},
+  "outer_test": {"start": "2017-01-01", "end_exclusive": "2018-01-01"},
+  "methods": ["hist_gbdt", "lightgbm", "catboost", "era", "directional_era", "anchor"],
+  "search": {
+    "seed": 20261109, "candidates_per_method": 32, "model_seed": 11,
+    "stages": [
+      {"name": "screen", "retain": 6, "inner_site_count": 3, "all_windows": false, "train_rows_per_site": 5000, "validation_rows_per_site": 5000, "round_cap": 80},
+      {"name": "refine", "retain": 2, "inner_site_count": "all", "all_windows": true, "train_rows_per_site": 20000, "validation_rows_per_site": 20000, "round_cap": 240},
+      {"name": "select", "retain": 1, "inner_site_count": "all", "all_windows": true, "train_rows_per_site": 50000, "validation_rows_per_site": 50000, "round_cap": null}
+    ],
+    "selection_metric": "mean across site-window folds of mean per-building RMSLE",
+    "failed_trial_policy": "Exclude candidate if any scheduled inner fold fails; no baseline substitution"
+  },
+  "final_seeds": [11, 47],
+  "paired_controls": {"era": "era_control_matched", "directional_era": "directional_era_control_matched", "anchor": "anchor_control_matched"},
+  "execution": {"search_workers": 3, "threads_per_worker": 2, "final_workers": 1, "prediction_chunk_rows": 65536},
+  "interpretation": "Retrospective curated-cohort comparison; all sites were inspected for quality before this run. Future research must not tune a new method against these external test scores."
+}

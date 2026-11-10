@@ -2,6 +2,8 @@ $ErrorActionPreference='Stop'
 Push-Location $PSScriptRoot
 try {
     if (-not (Test-Path -LiteralPath 'build')) { New-Item -ItemType Directory -Path 'build' | Out-Null }
+    # LaTeX writes include auxiliary files under the same relative directory.
+    if (-not (Test-Path -LiteralPath 'build/manuscript')) { New-Item -ItemType Directory -Path 'build/manuscript' | Out-Null }
     $nirTex=Get-Command pdflatex -ErrorAction Stop
     $nirVersion=(& $nirTex.Source --version | Select-Object -First 1)
     $nirOptions=@('-no-shell-escape','-interaction=nonstopmode','-halt-on-error','-output-directory=build')

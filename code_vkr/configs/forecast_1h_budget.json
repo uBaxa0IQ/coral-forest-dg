@@ -1,0 +1,128 @@
+{
+  "name": "bdg2_forecast_1h_budget_v2",
+  "cohort": {
+    "meter": "electricity",
+    "minimum_annual_coverage": 0.95,
+    "expected_buildings": 983,
+    "expected_sites": 12
+  },
+  "horizon_hours": 1,
+  "energy_history_features": false,
+  "weather": {
+    "columns": [
+      "airTemperature",
+      "dewTemperature",
+      "windSpeed"
+    ],
+    "lag_hours": 1,
+    "rolling_hours": 24,
+    "minimum_rolling_observations": 6
+  },
+  "metadata_numeric": [
+    "log_sqm"
+  ],
+  "metadata_categorical": [
+    "primaryspaceusage"
+  ],
+  "calendar": [
+    "hour",
+    "dow",
+    "doy"
+  ],
+  "inner_windows": [
+    {
+      "name": "2016_Q3",
+      "train_start": "2016-01-01",
+      "train_end_exclusive": "2016-06-30",
+      "validation_start": "2016-07-01",
+      "validation_end_exclusive": "2016-10-01"
+    },
+    {
+      "name": "2016_Q4",
+      "train_start": "2016-01-01",
+      "train_end_exclusive": "2016-09-30",
+      "validation_start": "2016-10-01",
+      "validation_end_exclusive": "2017-01-01"
+    }
+  ],
+  "outer_train": {
+    "start": "2016-01-01",
+    "end_exclusive": "2016-12-31"
+  },
+  "outer_test": {
+    "start": "2017-01-01",
+    "end_exclusive": "2018-01-01"
+  },
+  "methods": [
+    "hist_gbdt",
+    "lightgbm",
+    "catboost",
+    "era",
+    "directional_era",
+    "anchor"
+  ],
+  "search": {
+    "seed": 20261109,
+    "candidates_per_method": 12,
+    "model_seed": 11,
+    "stages": [
+      {
+        "name": "budget_cv",
+        "retain": 1,
+        "inner_site_count": 3,
+        "all_windows": false,
+        "train_rows_per_site": 2000,
+        "validation_rows_per_site": 5000,
+        "round_cap": 100
+      }
+    ],
+    "selection_metric": "mean across site-window folds of mean per-building RMSLE",
+    "failed_trial_policy": "Exclude candidate if any scheduled inner fold fails; no baseline substitution",
+    "space": {
+      "rounds": [
+        50,
+        100
+      ],
+      "leaves": [
+        7,
+        15,
+        31
+      ],
+      "depth": [
+        4,
+        5,
+        6
+      ]
+    }
+  },
+  "final_seeds": [
+    11
+  ],
+  "paired_controls": {
+    "era": "era_control_matched",
+    "directional_era": "directional_era_control_matched",
+    "anchor": "anchor_control_matched"
+  },
+  "execution": {
+    "search_workers": 3,
+    "threads_per_worker": 2,
+    "final_workers": 3,
+    "prediction_chunk_rows": 65536
+  },
+  "interpretation": "Initial bounded-data comparison: all 983 cohort buildings and 12 external sites; 20k training rows in tuning and at most 100k final training rows, one seed, complete observed 2017 external evaluation.",
+  "budget": {
+    "max_search_training_rows": 20000,
+    "max_final_training_rows": 100000,
+    "final_pool_rows_per_site": 10000,
+    "calibration_pool_rows_per_site": 10000,
+    "calibration_validation_rows": 100000
+  },
+  "calibration": {
+    "training_sizes": [
+      20000,
+      100000
+    ],
+    "maximum_probe_seconds": 240,
+    "maximum_estimated_upper_hours": 24
+  }
+}

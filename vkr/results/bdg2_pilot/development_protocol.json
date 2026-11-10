@@ -1,0 +1,164 @@
+{
+  "config": {
+    "purpose": "Exploratory engineering comparison; not the final VKR protocol or a forecasting claim",
+    "meter": "electricity",
+    "version": "cleaned",
+    "year": 2016,
+    "minimum_annual_coverage": 0.9,
+    "site_count": 4,
+    "buildings_per_site": 6,
+    "rows_per_building": 1000,
+    "selection_seed": 20261109,
+    "model_seeds": [
+      11
+    ],
+    "selection_rule": "Largest eligible-building counts in 2016, ties alphabetical; buildings by stable seeded SHA256 order; hours sampled without replacement per building",
+    "evaluation": "Leave one selected site out; all rows from each validation building/site excluded from fitting; same 2016 calendar coverage in train and validation",
+    "target_transform": "log1p(kWh), followed by source-training-only standardization inside each method",
+    "prediction_rule": "Invert standardization, clip log prediction below at zero, expm1; retain clipping counts",
+    "numeric_features": [
+      "log_sqm",
+      "hour_sin",
+      "hour_cos",
+      "dow_sin",
+      "dow_cos",
+      "doy_sin",
+      "doy_cos",
+      "airTemperature",
+      "dewTemperature",
+      "windSpeed"
+    ],
+    "categorical_features": [
+      "primaryspaceusage"
+    ],
+    "weather_policy": "Observed synchronous weather; median imputation within training fold. No forecast weather archive is supplied. Negative wind speed is missing.",
+    "excluded": [
+      "building_id as predictor",
+      "site_id as predictor",
+      "energy intensity and ratings",
+      "target history and lags",
+      "2017 rows",
+      "all water and irrigation readings"
+    ],
+    "methods": {
+      "hist_gbdt": {
+        "max_iter": 60,
+        "max_leaf_nodes": 15,
+        "max_bins": 64,
+        "min_samples_leaf": 24,
+        "learning_rate": 0.1
+      },
+      "lightgbm": {
+        "n_estimators": 60,
+        "num_leaves": 15,
+        "max_bin": 64,
+        "min_child_samples": 24,
+        "learning_rate": 0.1,
+        "min_split_gain": 1e-08
+      },
+      "era_control": {
+        "strength": 0.0,
+        "max_iter": 60,
+        "max_leaf_nodes": 15,
+        "max_bins": 64,
+        "min_samples_leaf": 24,
+        "learning_rate": 0.1
+      },
+      "era": {
+        "strength": 1.0,
+        "max_iter": 60,
+        "max_leaf_nodes": 15,
+        "max_bins": 64,
+        "min_samples_leaf": 24,
+        "learning_rate": 0.1
+      },
+      "directional_era": {
+        "strength": 1.0,
+        "max_iter": 60,
+        "max_leaf_nodes": 15,
+        "max_bins": 64,
+        "min_samples_leaf": 24,
+        "learning_rate": 0.1
+      },
+      "anchor_control": {
+        "gamma": 1.0,
+        "num_boost_round": 60,
+        "num_leaves": 15,
+        "max_bin": 64,
+        "min_data_in_leaf": 24,
+        "learning_rate": 0.1
+      },
+      "anchor": {
+        "gamma": 4.0,
+        "num_boost_round": 60,
+        "num_leaves": 15,
+        "max_bin": 64,
+        "min_data_in_leaf": 24,
+        "learning_rate": 0.1
+      }
+    }
+  },
+  "config_sha256": "1802ebb4f09120a55957ba45f9ca2cc59c901b831db50d24d648fef83544d462",
+  "sites": [
+    "Rat",
+    "Hog",
+    "Lamb",
+    "Fox"
+  ],
+  "buildings": [
+    "Rat_assembly_Kimberley",
+    "Rat_education_Stuart",
+    "Rat_assembly_Ida",
+    "Rat_health_Gaye",
+    "Rat_public_Kimber",
+    "Rat_public_Lloyd",
+    "Hog_office_Sydney",
+    "Hog_office_Simon",
+    "Hog_office_Elizbeth",
+    "Hog_education_George",
+    "Hog_lodging_Brian",
+    "Hog_office_Rolando",
+    "Lamb_education_Darrel",
+    "Lamb_education_Nichol",
+    "Lamb_education_Bert",
+    "Lamb_education_Junior",
+    "Lamb_education_Fred",
+    "Lamb_education_Antonio",
+    "Fox_lodging_Stephan",
+    "Fox_education_Andre",
+    "Fox_education_Theodore",
+    "Fox_education_Eldon",
+    "Fox_education_Yolande",
+    "Fox_assembly_Terrell"
+  ],
+  "rows": 24000,
+  "panel_sha256": "f8cb80902d57ff79e3eafa7268ea406d41e4d83227fc472fa5da2555aa2a12a5",
+  "runtime_sha256": {
+    "src/vkr_energy/__init__.py": "71d227f2baa753ecbbf55bd71c8bbc8b4eafd34dbda27a2f04f3d172dd2c2ea1",
+    "src/vkr_energy/audit.py": "555ac0da4261ad2489df9c8b08eb25be2c5442367b8004d5eec6227c9692550b",
+    "src/vkr_energy/data.py": "5aaf6d758117eaa69baa02af1c4c98f22c4fd06973d3d39fc887dd535ed1a16e",
+    "src/vkr_energy/methods/__init__.py": "a67c8227ad22fe87cf87558eedf1074f6a22a50743f9a01f8a5db78cdfb13030",
+    "src/vkr_energy/methods/anchor.py": "8a6597e230a3ac993a5c37ae0af2ebb6940a46b8438472f98c3dba322de9360a",
+    "src/vkr_energy/methods/base.py": "e7c1288e671d56ff290944ec4fdfabe4ebc7da1b8f42f9d8df4b31fca5636bb8",
+    "src/vkr_energy/methods/directional_era.py": "227902ce3a3163620f4832278e2d3bdab499bd9a942635629ce0d6026c475164",
+    "src/vkr_energy/methods/era.py": "8419244937be7b890843b719faff880d51bf2e57ab4182bb3fe5f4dcf376f53d",
+    "src/vkr_energy/methods/hist_gbdt.py": "fba68c99ee8df554d28e8f2e134cced00974e9142def9a0b34f55d06b96e92ad",
+    "src/vkr_energy/methods/lightgbm.py": "434f80de67429747258c77ecefb36477885b76d3c86031d077d399098e84e071",
+    "src/vkr_energy/metrics.py": "367254cb7b8e195abc94703a1cb47daeea7179df6593c4c10d2f4eeba78105b2",
+    "tools/run_development_pilot.py": "d05cbecfe0521ffb62a2c3e5c35abff1f910eefce531160f1bedaf8ae2350d96"
+  },
+  "packages": {
+    "numpy": "1.26.4",
+    "pandas": "2.3.3",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.3.2",
+    "lightgbm": "4.6.0",
+    "erasplit": "1.0.7",
+    "anchorboosting": "0.4.0",
+    "pyarrow": "19.0.1"
+  },
+  "python": "3.12.3",
+  "timestamp_utc": "2026-11-09T19:19:26.333955+00:00",
+  "bdg2_commit": "9b97ccbe90096aff42ed4fd6493bf7ae692d7118",
+  "interpretation": "Engineering development comparison with observed same-hour weather; no hyperparameter search, no future horizon, no blind confirmatory target."
+}

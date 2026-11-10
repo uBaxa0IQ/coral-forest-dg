@@ -2,18 +2,19 @@
 
 НИР «Методы обучения ансамблей деревьев решений, устойчивых к сдвигу распределения табличных данных».
 
-## Четыре раздела
+## Разделы проекта
 
-- [code/](code/README.md) — весь программный проект, тесты, конфигурации, окружение, локальные данные и журналы экспериментов.
+- [code_nir/](code_nir/README.md) — программный проект завершённой НИР и архив экспериментов.
+- [code_vkr/](code_vkr/README.md) — отдельное окружение ВКР: BDG2, обследование данных и проверенные адаптеры бустинга.
 - [materials/](materials/README.md) — общие документы, литература/PDF, библиография, исходный пакет и происхождение шаблонов.
 - [nir/](nir/README.md) — отчёт НИР и полный архив экспериментальных результатов.
-- [vkr/](vkr/README.md) — отдельные материалы будущей ВКР.
+- [vkr/](vkr/README.md) — материалы ВКР; [обследование BDG2 и первый пилот](vkr/results/bdg2_survey/index.html).
 
-## НИР: текст и шаблон
+## Отчёт НИР
 
-[Редактируемый LaTeX-проект](nir/report/README.md), [собранный PDF](nir/report/report.pdf), [главный файл](nir/report/report.tex), [поля титульного листа](nir/report/metadata.tex).
+[Редактируемый LaTeX-проект](nir/report/README.md), [главный файл](nir/report/report.tex), [поля титульного листа](nir/report/metadata.tex).
 
-Оформление взято из курсовой `E:/CW/report/`. Из `E:/nir/` взят только порядок частей и основных глав; его класс/preamble не используется. В шаблоне есть начальное содержание и настоящая таблица результатов. Это каркас для дальнейшего написания, а не законченный научный отчёт. [Происхождение](materials/templates/provenance.json).
+Текущий текст находится в `nir/report/manuscript/`, сборка — [report.pdf](nir/report/report.pdf). Таблицы и условия воспроизведения сохранены рядом с отчётом. [Происхождение исходного оформления](materials/templates/provenance.json).
 
 ## Экспериментальные результаты
 
@@ -24,8 +25,8 @@
 ## Запуск программного проекта
 
 ```powershell
-python code/bootstrap_workspace.py setup
-cd code
+python code_nir/bootstrap_workspace.py setup
+cd code_nir
 uv sync --frozen --extra research --extra test
 uv run python -m pytest -q
 uv run python bootstrap_workspace.py verify
@@ -39,7 +40,7 @@ Bootstrap создаёт только локальные совместимые 
 ./nir/report/build.ps1
 ```
 
-Можно открыть [workspace](coral-forest-dg.code-workspace) в VS Code с четырьмя отдельными разделами.
+Можно открыть [workspace](coral-forest-dg.code-workspace) в VS Code. Новая работа ведётся в `code_vkr`; команды выше относятся к архиву НИР.
 
 ## Данные и литература
 

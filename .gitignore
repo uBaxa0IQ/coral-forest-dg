@@ -52,3 +52,35 @@ reports/tuned_v4/publication_receipt.json
 /code/reports/
 /nir/report/build/
 /nir/report/pdf_review/
+
+# Separate NIR archive and VKR runtime after the user's rename.
+/code_nir/data/**
+!/code_nir/data/README.md
+/code_nir/docs/
+/code_nir/literature/
+/code_nir/research_input/
+/code_nir/reports/
+/code_nir/runs/**/models/
+/code_nir/runs/**/predictions/
+/code_nir/runs/**/target_predictions.parquet
+/code_nir/runs/**/source_predictions.parquet
+/code_nir/runs/tuned_v4/coordinator.lock
+/code_vkr/data/**
+!/code_vkr/data/README.md
+/code_vkr/runs/**
+/vkr/results/**/visual_review/
+
+# Local backup copies, cancelled runs and disposable diagnostics.
+/code_nir/runs/report_before*/
+/code_nir/runs/**/report_before*/
+/vkr/results/forecast_1h_nested_v1/
+/vkr/results/*_tests.xml
+/vkr/results/**/tests.xml
+/vkr/results/**/console_launch.json
+/vkr/results/**/error_diagnostics/jobs/
+/vkr/results/**/error_diagnostics/visual_data.json
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+catboost_info/

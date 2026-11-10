@@ -1,0 +1,19 @@
+{
+  "inputs": {
+    "macro_metrics.csv": "135f21e9106fa7f01f42cf25b0d8b15018c4f019d6a00919c1cb245845ba7bd9",
+    "target_metrics.csv": "30a2c439033b57584ca8cdddda7d45c1d0c1a5f9a27f533bf69ca15c94984a39",
+    "real_summary.csv": "bd32180653999a40d3cc524286fc30bc0619f0855e8eb3a65d18dd64f97e4110",
+    "source_selection.csv": "82e2243a84cc74bf475c67553ae4f96141fc2104f04021cdbe3b758dc55462a5"
+  },
+  "variant": "tuned",
+  "excluded_method": "extra_trees",
+  "baseline_by_family": {
+    "forest": "rf",
+    "boosting": "hist_gbdt"
+  },
+  "regression_storage": "primary = negative MSE",
+  "regression_gain": "(method.primary - baseline.primary) / same full-source variance",
+  "averaging": "paired domain means in macro_metrics; average two model seeds within each of ten data replicas; equal replica means within each scenario",
+  "intervals": "two-sided marginal 95% Student t intervals for mean paired gains over ten independent synthetic data replicas; descriptive comparisons, no multiplicity-adjusted significance claims",
+  "real_scope": "descriptive means over overlapping source resamples and five target states; no real-data confidence intervals"
+}
