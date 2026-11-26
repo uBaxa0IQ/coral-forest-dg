@@ -1,0 +1,27 @@
+{
+  "name": "BDG2 source diversity with matched building and row budgets",
+  "reference_run": "scenario_survey_v1",
+  "seed": 11,
+  "final_seeds": [11, 29],
+  "partitions": 2,
+  "sites_per_group": 3,
+  "final_buildings": 150,
+  "final_rows": 180000,
+  "workers": 2,
+  "threads": 4,
+  "screen_rows": 50000,
+  "screen_rounds": 100,
+  "retain_candidates": 2,
+  "refine_rows": 150000,
+  "maximum_rounds": 1000,
+  "early_stopping": 50,
+  "calibration_rounds": 100,
+  "inner_windows": [
+    {"train_end": "2016-06-30", "start": "2016-07-01", "end": "2016-10-01"},
+    {"train_end": "2016-09-30", "start": "2016-10-01", "end": "2016-12-31"}
+  ],
+  "train_end": "2016-12-31",
+  "large_gap_pp": 1.0,
+  "large_gap_relative_pct": 10.0,
+  "interpretation": "Final predefined BDG2 source-diversity exploration. Two metadata-only partitions into four triples. Every fitted model uses the same number of source buildings and rows. All target buildings excluded from training and tuning. Compare three-source known/unseen domains and unseen three vs eleven sources; old 500k-row model is a separate unequal-budget reference. All outcomes reported; no new DG method."
+}

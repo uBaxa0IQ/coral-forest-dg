@@ -1,0 +1,109 @@
+{
+  "config": {
+    "name": "BDG2 ablation: no weekly scaling of load inputs or target",
+    "seed": 11,
+    "final_seeds": [
+      11,
+      29
+    ],
+    "methods": [
+      "lightgbm",
+      "catboost",
+      "hist_gbdt"
+    ],
+    "workers": 2,
+    "threads_per_worker": 4,
+    "minimum_history": 126,
+    "pool_per_building": 1500,
+    "paired_hours_per_building": 300,
+    "tuning_rows": 200000,
+    "validation_rows": 30000,
+    "final_rows": 1000000,
+    "candidate_count": 12,
+    "early_stopping_rounds": 50,
+    "inner_windows": [
+      {
+        "train_end": "2016-06-30",
+        "start": "2016-07-01",
+        "end": "2016-10-01"
+      },
+      {
+        "train_end": "2016-09-30",
+        "start": "2016-10-01",
+        "end": "2016-12-31"
+      }
+    ],
+    "final_train_end": "2016-12-31",
+    "test_start": "2017-01-01",
+    "selection_metric": "mean over two inner site-time folds of mean per-building NMAE; zero-mean buildings excluded and counted",
+    "calibration_training_sizes": [
+      200000,
+      1000000
+    ],
+    "references": [
+      "persistence_1",
+      "persistence_24",
+      "persistence_168"
+    ],
+    "literature_review": "vkr/literature_review.md",
+    "interpretation": "Source-only nested site/time model selection; all eligible 2017 hours for unseen sites; matched 300-hour-per-building sample for seen/unseen comparison. Previously inspected BDG2 sites, not a fresh confirmatory holdout. Training uses representative balanced source samples with explicit caps, not every available 2016 hour.",
+    "screen_rows": 50000,
+    "screen_rounds": 100,
+    "retain_candidates": 3,
+    "normalize_inputs": false,
+    "normalize_target": false,
+    "prepared_source_run": "baseline_source_v1",
+    "normalized_reference_run": "baseline_source_v1",
+    "normalization_scope": "Disable division of physical load features and direct/residual targets by causal weekly mean. Keep dimensionless history ratios, log_scale168, weather, calendar and metadata unchanged. Raw features restored from shared float32 cache with normal rounding error; no resampling."
+  },
+  "snapshot": {
+    "runtime_hashes": {
+      "src/vkr_energy/audit.py": "555ac0da4261ad2489df9c8b08eb25be2c5442367b8004d5eec6227c9692550b",
+      "src/vkr_energy/data.py": "5aaf6d758117eaa69baa02af1c4c98f22c4fd06973d3d39fc887dd535ed1a16e",
+      "src/vkr_energy/metrics.py": "367254cb7b8e195abc94703a1cb47daeea7179df6593c4c10d2f4eeba78105b2",
+      "src/vkr_energy/__init__.py": "71d227f2baa753ecbbf55bd71c8bbc8b4eafd34dbda27a2f04f3d172dd2c2ea1",
+      "src/vkr_energy/baselines/data.py": "7241dcff96adc7e90bc9e0aca1ec31dd5b23463981e4017601dcea137488263b",
+      "src/vkr_energy/baselines/engine.py": "0ebb5fed9317acdd619ed9eafc50b6994772a454b0507e3130ec4cc6a042b8b9",
+      "src/vkr_energy/baselines/features.py": "9a07a458cc696c3ebdc43ca55fa996d1983fa1c696e3d9f80cbab2b575a839d0",
+      "src/vkr_energy/baselines/metrics.py": "03c70dcae684f59c1a189fc82bca09f7f889ca3186b2ebeabd275119671b4127",
+      "src/vkr_energy/baselines/models.py": "d91473ae896f21bba447f092376eb571b722a2db088f4d32d02de0e0abe67959",
+      "src/vkr_energy/baselines/report.py": "8a8f4d0311fe1ebca0d41f8d738aff5a3cb8a3f5ad5a6e9c41f6c777528aa47e",
+      "src/vkr_energy/baselines/__init__.py": "5629e4cabfb7e0c15ec504902f3cdbf7721eeed6ed8d008cff39d8264cff3dbb",
+      "src/vkr_energy/history/experiment.py": "360da8a4d6d9a77ce9765fd2d3e432553f345c135fa456c4d46582fa80a339bc",
+      "src/vkr_energy/history/features.py": "cbb68a6cba7ea3706847c6a5ba4dc3c31ccb39cab3d2edd0fffe8b853cb9bbd6",
+      "src/vkr_energy/history/__init__.py": "e16103ce9417f1f1aa69654a640db6d284d18fcc234dfcd011f51228e7832a52",
+      "src/vkr_energy/methods/anchor.py": "8a6597e230a3ac993a5c37ae0af2ebb6940a46b8438472f98c3dba322de9360a",
+      "src/vkr_energy/methods/base.py": "e7c1288e671d56ff290944ec4fdfabe4ebc7da1b8f42f9d8df4b31fca5636bb8",
+      "src/vkr_energy/methods/catboost.py": "6b138dd1b1b5584c92deaf94568176c72bdfb83214cd011c0af8a4481535eeab",
+      "src/vkr_energy/methods/directional_era.py": "227902ce3a3163620f4832278e2d3bdab499bd9a942635629ce0d6026c475164",
+      "src/vkr_energy/methods/era.py": "8419244937be7b890843b719faff880d51bf2e57ab4182bb3fe5f4dcf376f53d",
+      "src/vkr_energy/methods/hist_gbdt.py": "fba68c99ee8df554d28e8f2e134cced00974e9142def9a0b34f55d06b96e92ad",
+      "src/vkr_energy/methods/lightgbm.py": "434f80de67429747258c77ecefb36477885b76d3c86031d077d399098e84e071",
+      "src/vkr_energy/methods/__init__.py": "a67c8227ad22fe87cf87558eedf1074f6a22a50743f9a01f8a5db78cdfb13030",
+      "src/vkr_energy/study/calibration.py": "41b540c73bb583c6bc40e9e5d9f6f7dbb7330758406119e9f21c8b2818b0079d",
+      "src/vkr_energy/study/common.py": "828b831605ae6d016662d7c1947d0e9b9815b9fc812d4c8d60051ccf5f5cdf19",
+      "src/vkr_energy/study/data.py": "c80ee62abe01cb74814fda9bf5e66e0294b2b28ead69d04aba3e322957bc1159",
+      "src/vkr_energy/study/design.py": "615462ec0b3ffdafe03a9a7d2ad6f29d011e57055246f2cc54a96653227b01f3",
+      "src/vkr_energy/study/engine.py": "51f9e98b98b55b3969b592631bf56d03f51235926d9c80bdf39d53252fb7fc91",
+      "src/vkr_energy/study/models.py": "535d8a94c9f84b2ffe5f3bdd3c8d4a5d2cb774cf7789a4c3c641175d385d0430",
+      "src/vkr_energy/study/__init__.py": "9926e5cb2f7ee2b9c8bee22fdadfff19a68c6f129e38470bc10012fd91558706",
+      "tools/run_baseline_study.py": "e94ccbf1f1c2cd4d3be9fa5bf87d90b830e208bf571d6716b50c67d0930ba127",
+      "tools/run_history_recipes.py": "d8a4008608689797e91615d32e1b781e8b05f6446e85738b54c998a99cb70ca5",
+      "pyproject.toml": "0392d12f61123f06857c2bfb4dc0d5bf0be2985cc2c775bb1a59834e6505f6f8",
+      "uv.lock": "ad6a33b028d63832301ea53765b2f19386a6370fe935feab8bb23a3475a40e7c"
+    },
+    "config_sha256": "06b74a91201c39ea8eb35b72cf229b03f59044d7d3979eb75b95a9cbd69c597f",
+    "packages": {
+      "numpy": "1.26.4",
+      "pandas": "2.3.3",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.3.2",
+      "lightgbm": "4.6.0",
+      "catboost": "1.2.10",
+      "joblib": "1.6.0",
+      "pyarrow": "19.0.1"
+    },
+    "created_at_utc": "2026-11-11T06:48:24.929936+00:00"
+  },
+  "run_id": "baseline_no_scaling_v1"
+}

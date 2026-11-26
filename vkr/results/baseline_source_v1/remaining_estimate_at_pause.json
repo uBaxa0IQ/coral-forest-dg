@@ -1,0 +1,35 @@
+{
+  "state": "paused_by_user",
+  "paused_at_utc": "2026-11-10T16:25:01.013283+00:00",
+  "completed_screen": 864,
+  "completed_refine": 64,
+  "remaining_refine": 152,
+  "remaining_final_fits": 72,
+  "external_evaluation_pending": true,
+  "estimated_remaining_hours": 7.24,
+  "planning_range_hours": [
+    6,
+    8
+  ],
+  "methods": [
+    {
+      "method": "lightgbm",
+      "remaining_refinement_fits": 48,
+      "estimated_refine_worker_seconds": 4177.934066399932,
+      "estimated_final_worker_seconds": 7133.683270868374
+    },
+    {
+      "method": "catboost",
+      "remaining_refinement_fits": 50,
+      "estimated_refine_worker_seconds": 10514.482089998492,
+      "estimated_final_worker_seconds": 12707.28696219993
+    },
+    {
+      "method": "hist_gbdt",
+      "remaining_refinement_fits": 54,
+      "estimated_refine_worker_seconds": 4149.88769069931,
+      "estimated_final_worker_seconds": 7768.420305921608
+    }
+  ],
+  "assumptions": "Refinement medians by method/profile, measured 200k-to-~1m growth, two workers, 24 final fits per method; final parameters and inference time still uncertain. Previously completed fits are reused; interrupted fits restart."
+}

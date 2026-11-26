@@ -1,0 +1,121 @@
+{
+  "heapo": {
+    "path": "data/shift_support_v1/heapo_s17_development_issues.parquet",
+    "sha256": "1fd6cf6f314220b03514e21594329f73adf23523cd553fcd8f141d42af6626df",
+    "support": [
+      {
+        "role": "source",
+        "group": "air-source",
+        "regime": "ordinary",
+        "objects": 10,
+        "days": 127,
+        "object_days": 1066
+      },
+      {
+        "role": "source",
+        "group": "ground-source",
+        "regime": "ordinary",
+        "objects": 6,
+        "days": 127,
+        "object_days": 594
+      },
+      {
+        "role": "target_development",
+        "group": "air-source",
+        "regime": "ordinary",
+        "objects": 4,
+        "days": 88,
+        "object_days": 112
+      },
+      {
+        "role": "target_development",
+        "group": "ground-source",
+        "regime": "ordinary",
+        "objects": 3,
+        "days": 88,
+        "object_days": 90
+      }
+    ],
+    "conditions": "Common station, date and moderate weather within role. Provisional hourly time convention."
+  },
+  "eweld": {
+    "path": "data/shift_support_v1/eweld_s34_development_issues.parquet",
+    "sha256": "6806c3cb5a92cc9326fb7328ae77ae3d1007182dc517cf3f67941ba295c078b1",
+    "support": [
+      {
+        "role": "source",
+        "group": "real_estate",
+        "regime": "no_heat_label",
+        "objects": 25,
+        "days": 318,
+        "object_days": 5310
+      },
+      {
+        "role": "source",
+        "group": "real_estate",
+        "regime": "publisher_heat",
+        "objects": 25,
+        "days": 153,
+        "object_days": 2554
+      },
+      {
+        "role": "target_development",
+        "group": "real_estate",
+        "regime": "no_heat_label",
+        "objects": 8,
+        "days": 89,
+        "object_days": 679
+      },
+      {
+        "role": "target_development",
+        "group": "real_estate",
+        "regime": "publisher_heat",
+        "objects": 8,
+        "days": 64,
+        "object_days": 496
+      }
+    ],
+    "conditions": "CT2 real-estate accounts, May to September. Publisher heat label is for evaluation strata only. Provisional hour convention."
+  },
+  "schools": {
+    "path": "data/shift_support_v1/pss_s31_development_issues.parquet",
+    "sha256": "22638f6820403e74c324ce988dea1cd6d7b1331a08477c52381849dcffe38128",
+    "support": [
+      {
+        "role": "source",
+        "group": "school",
+        "regime": "school_day",
+        "objects": 27,
+        "days": 115,
+        "object_days": 2940
+      },
+      {
+        "role": "source",
+        "group": "school",
+        "regime": "vacation",
+        "objects": 27,
+        "days": 41,
+        "object_days": 1002
+      },
+      {
+        "role": "target_development",
+        "group": "school",
+        "regime": "school_day",
+        "objects": 14,
+        "days": 80,
+        "object_days": 829
+      },
+      {
+        "role": "target_development",
+        "group": "school",
+        "regime": "vacation",
+        "objects": 13,
+        "days": 6,
+        "object_days": 48
+      }
+    ],
+    "conditions": "Raw energy, published weekday vacation and school calendars. Positive-only coverage is a separate sensitivity.",
+    "malformed_calendar_rows_ignored": 2258
+  },
+  "model_fits": 0
+}

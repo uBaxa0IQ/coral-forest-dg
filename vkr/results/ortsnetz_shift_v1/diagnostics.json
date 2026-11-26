@@ -1,0 +1,980 @@
+{
+  "fits": 36,
+  "forecast_files": 72,
+  "matching_keys_verified": true,
+  "reserve_checked_for_exclusion": true,
+  "pair_day_statistics_recomputed": true,
+  "contrasts": [
+    {
+      "method": "catboost",
+      "scheme": "DYN",
+      "metric": "mae",
+      "gaps": {
+        "pilot_late": -0.010718537690291505,
+        "pilot_week": 0.03018124381624057,
+        "ripple": -0.06973207961537004,
+        "uncontrolled": -0.08003626619392606
+      },
+      "sensitivity": {
+        "pilot_week_vs_ripple": {
+          "change": 0.0999133234316106,
+          "positive_pairs": 5,
+          "pairs": 8,
+          "leave_one_pair_out": [
+            0.03826165921407084,
+            0.17107664792082497
+          ]
+        },
+        "pilot_week_vs_uncontrolled": {
+          "change": 0.11021751001016664,
+          "positive_pairs": 7,
+          "pairs": 8,
+          "leave_one_pair_out": [
+            0.06130931598209821,
+            0.1370235312858984
+          ]
+        },
+        "pilot_late_vs_ripple": {
+          "change": 0.059013541925078544,
+          "positive_pairs": 3,
+          "pairs": 8,
+          "leave_one_pair_out": [
+            -0.041348816682247644,
+            0.13282394073988532
+          ]
+        },
+        "pilot_late_vs_uncontrolled": {
+          "change": 0.06931772850363457,
+          "positive_pairs": 5,
+          "pairs": 8,
+          "leave_one_pair_out": [
+            0.030940571601846618,
+            0.1314623527396841
+          ]
+        }
+      },
+      "late_gain_vs_fresh_reference_pct": -1.059397912885518,
+      "late_gain_vs_legacy_pct": -0.2312261125885895,
+      "late_pair_improvements": 3,
+      "late_day_improvements": 8,
+      "late_days": 19
+    },
+    {
+      "method": "catboost",
+      "scheme": "DYN",
+      "metric": "nmae",
+      "gaps": {
+        "pilot_late": 0.02913764897549935,
+        "pilot_week": 0.031841937367961134,
+        "ripple": -0.015472328090309505,
+        "uncontrolled": -0.012961398440587121
+      },
+      "sensitivity": {
+        "pilot_week_vs_ripple": {
+          "change": 0.04731426545827064,
+          "positive_pairs": 5,
+          "pairs": 8,
+          "leave_one_pair_out": [
+            0.021509225092899886,
+            0.07354309234676767
+          ]
+        },
+        "pilot_week_vs_uncontrolled": {
+          "change": 0.04480333580854826,
+          "positive_pairs": 7,
+          "pairs": 8,
+          "leave_one_pair_out": [
+            0.03534901618190716,
+            0.05156208361835684
+          ]
+        },
+        "pilot_late_vs_ripple": {
+          "change": 0.04460997706580885,
+          "positive_pairs": 4,
+          "pairs": 8,
+          "leave_one_pair_out": [
+            0.0058427922211347705,
+            0.07437333963244348
+          ]
+        },
+        "pilot_late_vs_uncontrolled": {
+          "change": 0.04209904741608647,
+          "positive_pairs": 5,
+          "pairs": 8,
+          "leave_one_pair_out": [
+            0.02004289381269738,
+            0.06378243413389863
+          ]
+        }
+      },
+      "late_gain_vs_fresh_reference_pct": -0.7389157396406221,
+      "late_gain_vs_legacy_pct": -0.12653804552236192,
+      "late_pair_improvements": 3,
+      "late_day_improvements": 9,
+      "late_days": 19
+    },
+    {
+      "method": "catboost",
+      "scheme": "TOU",
+      "metric": "mae",
+      "gaps": {
+        "pilot_late": -0.035825231320598755,
+        "pilot_week": -0.04246501555081439,
+        "ripple": -0.11548555021913536,
+        "uncontrolled": -0.1364571635928401
+      },
+      "sensitivity": {
+        "pilot_week_vs_ripple": {
+          "change": 0.07302053466832097,
+          "positive_pairs": 4,
+          "pairs": 6,
+          "leave_one_pair_out": [
+            -0.009240223923771307,
+            0.24379703338971503
+          ]
+        },
+        "pilot_week_vs_uncontrolled": {
+          "change": 0.09399214804202576,
+          "positive_pairs": 3,
+          "pairs": 6,
+          "leave_one_pair_out": [
+            -0.09271699392921931,
+            0.30101851210491976
+          ]
+        },
+        "pilot_late_vs_ripple": {
+          "change": 0.07966031889853659,
+          "positive_pairs": 3,
+          "pairs": 6,
+          "leave_one_pair_out": [
+            -0.04181625315725997,
+            0.19391395603047848
+          ]
+        },
+        "pilot_late_vs_uncontrolled": {
+          "change": 0.1006319322722413,
+          "positive_pairs": 3,
+          "pairs": 6,
+          "leave_one_pair_out": [
+            -0.05641545079930037,
+            0.2511354347456831
+          ]
+        }
+      },
+      "late_gain_vs_fresh_reference_pct": 0.22044086127070983,
+      "late_gain_vs_legacy_pct": -0.12994463165469927,
+      "late_pair_improvements": 4,
+      "late_day_improvements": 8,
+      "late_days": 19
+    },
+    {
+      "method": "catboost",
+      "scheme": "TOU",
+      "metric": "nmae",
+      "gaps": {
+        "pilot_late": 0.05714872575797444,
+        "pilot_week": 0.07090597939717687,
+        "ripple": 0.004379967231812027,
+        "uncontrolled": 0.07475611855121832
+      },
+      "sensitivity": {
+        "pilot_week_vs_ripple": {
+          "change": 0.06652601216536484,
+          "positive_pairs": 4,
+          "pairs": 6,
+          "leave_one_pair_out": [
+            0.03394140329991944,
+            0.10446610524949076
+          ]
+        },
+        "pilot_week_vs_uncontrolled": {
+          "change": -0.003850139154041421,
+          "positive_pairs": 3,
+          "pairs": 6,
+          "leave_one_pair_out": [
+            -0.05683990193943481,
+            0.04666727272583271
+          ]
+        },
+        "pilot_late_vs_ripple": {
+          "change": 0.05276875852616241,
+          "positive_pairs": 3,
+          "pairs": 6,
+          "leave_one_pair_out": [
+            -0.00234152787912284,
+            0.07982746175674327
+          ]
+        },
+        "pilot_late_vs_uncontrolled": {
+          "change": -0.01760739279324386,
+          "positive_pairs": 3,
+          "pairs": 6,
+          "leave_one_pair_out": [
+            -0.06669024988924505,
+            0.045471069311272136
+          ]
+        }
+      },
+      "late_gain_vs_fresh_reference_pct": 0.46101267612010943,
+      "late_gain_vs_legacy_pct": 0.13611581182308985,
+      "late_pair_improvements": 4,
+      "late_day_improvements": 14,
+      "late_days": 19
+    },
+    {
+      "method": "catboost",
+      "scheme": "UNIT",
+      "metric": "mae",
+      "gaps": {
+        "pilot_late": 0.10410704629800115,
+        "pilot_week": 0.11637642644875527,
+        "ripple": -0.08939608596837144,
+        "uncontrolled": 0.031231264310164684
+      },
+      "sensitivity": {
+        "pilot_week_vs_ripple": {
+          "change": 0.20577251241712674,
+          "positive_pairs": 7,
+          "pairs": 11,
+          "leave_one_pair_out": [
+            0.1460243673835438,
+            0.26477586744771137
+          ]
+        },
+        "pilot_week_vs_uncontrolled": {
+          "change": 0.0851451621385906,
+          "positive_pairs": 7,
+          "pairs": 11,
+          "leave_one_pair_out": [
+            0.050642286376455806,
+            0.1100564234228139
+          ]
+        },
+        "pilot_late_vs_ripple": {
+          "change": 0.19350313226637256,
+          "positive_pairs": 7,
+          "pairs": 11,
+          "leave_one_pair_out": [
+            0.12433454906050416,
+            0.2532620697770693
+          ]
+        },
+        "pilot_late_vs_uncontrolled": {
+          "change": 0.07287578198783642,
+          "positive_pairs": 7,
+          "pairs": 11,
+          "leave_one_pair_out": [
+            0.018904386747288303,
+            0.10635059547840893
+          ]
+        }
+      },
+      "late_gain_vs_fresh_reference_pct": 0.7966748675136026,
+      "late_gain_vs_legacy_pct": -0.7471729618415912,
+      "late_pair_improvements": 8,
+      "late_day_improvements": 7,
+      "late_days": 19
+    },
+    {
+      "method": "catboost",
+      "scheme": "UNIT",
+      "metric": "nmae",
+      "gaps": {
+        "pilot_late": 0.06927217684187577,
+        "pilot_week": 0.10148721623738745,
+        "ripple": -0.0687899552262946,
+        "uncontrolled": 0.07854531182141247
+      },
+      "sensitivity": {
+        "pilot_week_vs_ripple": {
+          "change": 0.17027717146368204,
+          "positive_pairs": 7,
+          "pairs": 11,
+          "leave_one_pair_out": [
+            0.08580108896889334,
+            0.20666460358077848
+          ]
+        },
+        "pilot_week_vs_uncontrolled": {
+          "change": 0.022941904415974965,
+          "positive_pairs": 7,
+          "pairs": 11,
+          "leave_one_pair_out": [
+            -0.00057544361088111,
+            0.04902536827811865
+          ]
+        },
+        "pilot_late_vs_ripple": {
+          "change": 0.13806213206817033,
+          "positive_pairs": 7,
+          "pairs": 11,
+          "leave_one_pair_out": [
+            0.059664615289965625,
+            0.1724504811967596
+          ]
+        },
+        "pilot_late_vs_uncontrolled": {
+          "change": -0.009273134979536711,
+          "positive_pairs": 7,
+          "pairs": 11,
+          "leave_one_pair_out": [
+            -0.046979564431507186,
+            0.03657924001907767
+          ]
+        }
+      },
+      "late_gain_vs_fresh_reference_pct": 1.4423052951392012,
+      "late_gain_vs_legacy_pct": -0.7940208116347769,
+      "late_pair_improvements": 8,
+      "late_day_improvements": 12,
+      "late_days": 19
+    },
+    {
+      "method": "lightgbm",
+      "scheme": "DYN",
+      "metric": "mae",
+      "gaps": {
+        "pilot_late": -0.00839377290320683,
+        "pilot_week": 0.03272460632178115,
+        "ripple": -0.06902185602176189,
+        "uncontrolled": -0.075327932760402
+      },
+      "sensitivity": {
+        "pilot_week_vs_ripple": {
+          "change": 0.10174646234354302,
+          "positive_pairs": 5,
+          "pairs": 8,
+          "leave_one_pair_out": [
+            0.040207077618790686,
+            0.1764999776467993
+          ]
+        },
+        "pilot_week_vs_uncontrolled": {
+          "change": 0.10805253908218315,
+          "positive_pairs": 7,
+          "pairs": 8,
+          "leave_one_pair_out": [
+            0.06340068742287841,
+            0.13049923748129608
+          ]
+        },
+        "pilot_late_vs_ripple": {
+          "change": 0.060628083118555054,
+          "positive_pairs": 4,
+          "pairs": 8,
+          "leave_one_pair_out": [
+            -0.03579893933838755,
+            0.1336855558697224
+          ]
+        },
+        "pilot_late_vs_uncontrolled": {
+          "change": 0.06693415985719517,
+          "positive_pairs": 5,
+          "pairs": 8,
+          "leave_one_pair_out": [
+            0.03478257122436008,
+            0.12595965948183066
+          ]
+        }
+      },
+      "late_gain_vs_fresh_reference_pct": -0.8968027789923338,
+      "late_gain_vs_legacy_pct": -0.5132981130017367,
+      "late_pair_improvements": 2,
+      "late_day_improvements": 7,
+      "late_days": 19
+    },
+    {
+      "method": "lightgbm",
+      "scheme": "DYN",
+      "metric": "nmae",
+      "gaps": {
+        "pilot_late": 0.030781184487690322,
+        "pilot_week": 0.034101675966562946,
+        "ripple": -0.015143995238026134,
+        "uncontrolled": -0.010978021614803508
+      },
+      "sensitivity": {
+        "pilot_week_vs_ripple": {
+          "change": 0.04924567120458909,
+          "positive_pairs": 5,
+          "pairs": 8,
+          "leave_one_pair_out": [
+            0.02360874152785569,
+            0.07697854717767036
+          ]
+        },
+        "pilot_week_vs_uncontrolled": {
+          "change": 0.04507969758136645,
+          "positive_pairs": 8,
+          "pairs": 8,
+          "leave_one_pair_out": [
+            0.03662118508493769,
+            0.05106166458105667
+          ]
+        },
+        "pilot_late_vs_ripple": {
+          "change": 0.04592517972571646,
+          "positive_pairs": 4,
+          "pairs": 8,
+          "leave_one_pair_out": [
+            0.008747126869443242,
+            0.07544430442250082
+          ]
+        },
+        "pilot_late_vs_uncontrolled": {
+          "change": 0.04175920610249384,
+          "positive_pairs": 5,
+          "pairs": 8,
+          "leave_one_pair_out": [
+            0.019165567675534,
+            0.062379722726949215
+          ]
+        }
+      },
+      "late_gain_vs_fresh_reference_pct": -0.7391367620556366,
+      "late_gain_vs_legacy_pct": -0.5379678779353858,
+      "late_pair_improvements": 2,
+      "late_day_improvements": 7,
+      "late_days": 19
+    },
+    {
+      "method": "lightgbm",
+      "scheme": "TOU",
+      "metric": "mae",
+      "gaps": {
+        "pilot_late": -0.03846870617769834,
+        "pilot_week": -0.026734120692018453,
+        "ripple": -0.1106310972689406,
+        "uncontrolled": -0.12387120161953646
+      },
+      "sensitivity": {
+        "pilot_week_vs_ripple": {
+          "change": 0.08389697657692217,
+          "positive_pairs": 4,
+          "pairs": 6,
+          "leave_one_pair_out": [
+            0.0036171228795031985,
+            0.23993527124704767
+          ]
+        },
+        "pilot_week_vs_uncontrolled": {
+          "change": 0.09713708092751804,
+          "positive_pairs": 3,
+          "pairs": 6,
+          "leave_one_pair_out": [
+            -0.08829804136631207,
+            0.2894355276272322
+          ]
+        },
+        "pilot_late_vs_ripple": {
+          "change": 0.07216239109124227,
+          "positive_pairs": 3,
+          "pairs": 6,
+          "leave_one_pair_out": [
+            -0.04394774117591251,
+            0.18686865825628152
+          ]
+        },
+        "pilot_late_vs_uncontrolled": {
+          "change": 0.08540249544183813,
+          "positive_pairs": 3,
+          "pairs": 6,
+          "leave_one_pair_out": [
+            -0.0718308729118889,
+            0.23636891463646603
+          ]
+        }
+      },
+      "late_gain_vs_fresh_reference_pct": -0.11724676123203714,
+      "late_gain_vs_legacy_pct": -0.6282940037894091,
+      "late_pair_improvements": 1,
+      "late_day_improvements": 8,
+      "late_days": 19
+    },
+    {
+      "method": "lightgbm",
+      "scheme": "TOU",
+      "metric": "nmae",
+      "gaps": {
+        "pilot_late": 0.05712545756573226,
+        "pilot_week": 0.07156512635394563,
+        "ripple": 0.007958317072378727,
+        "uncontrolled": 0.07858401015285356
+      },
+      "sensitivity": {
+        "pilot_week_vs_ripple": {
+          "change": 0.0636068092815669,
+          "positive_pairs": 4,
+          "pairs": 6,
+          "leave_one_pair_out": [
+            0.03275410645987903,
+            0.0967191478545398
+          ]
+        },
+        "pilot_week_vs_uncontrolled": {
+          "change": -0.007018883798907939,
+          "positive_pairs": 3,
+          "pairs": 6,
+          "leave_one_pair_out": [
+            -0.060160589888816916,
+            0.0387676558528624
+          ]
+        },
+        "pilot_late_vs_ripple": {
+          "change": 0.04916714049335353,
+          "positive_pairs": 3,
+          "pairs": 6,
+          "leave_one_pair_out": [
+            -0.003430903462270407,
+            0.07746939113113442
+          ]
+        },
+        "pilot_late_vs_uncontrolled": {
+          "change": -0.021458552587121316,
+          "positive_pairs": 3,
+          "pairs": 6,
+          "leave_one_pair_out": [
+            -0.07056211166404917,
+            0.040590285682992645
+          ]
+        }
+      },
+      "late_gain_vs_fresh_reference_pct": 0.08109741442586804,
+      "late_gain_vs_legacy_pct": -0.568067349272261,
+      "late_pair_improvements": 1,
+      "late_day_improvements": 8,
+      "late_days": 19
+    },
+    {
+      "method": "lightgbm",
+      "scheme": "UNIT",
+      "metric": "mae",
+      "gaps": {
+        "pilot_late": 0.10364549170743159,
+        "pilot_week": 0.11447898584743738,
+        "ripple": -0.09356308473036438,
+        "uncontrolled": 0.03797179790086938
+      },
+      "sensitivity": {
+        "pilot_week_vs_ripple": {
+          "change": 0.20804207057780175,
+          "positive_pairs": 7,
+          "pairs": 11,
+          "leave_one_pair_out": [
+            0.14674644399458234,
+            0.2664759607354701
+          ]
+        },
+        "pilot_week_vs_uncontrolled": {
+          "change": 0.07650718794656798,
+          "positive_pairs": 7,
+          "pairs": 11,
+          "leave_one_pair_out": [
+            0.041062701084009855,
+            0.09875602488670301
+          ]
+        },
+        "pilot_late_vs_ripple": {
+          "change": 0.19720857643779602,
+          "positive_pairs": 7,
+          "pairs": 11,
+          "leave_one_pair_out": [
+            0.13043548456184872,
+            0.25659549464525144
+          ]
+        },
+        "pilot_late_vs_uncontrolled": {
+          "change": 0.0656736938065622,
+          "positive_pairs": 7,
+          "pairs": 11,
+          "leave_one_pair_out": [
+            0.013565368220929897,
+            0.09960271607705606
+          ]
+        }
+      },
+      "late_gain_vs_fresh_reference_pct": 0.4657384883687832,
+      "late_gain_vs_legacy_pct": -0.7720832992035742,
+      "late_pair_improvements": 7,
+      "late_day_improvements": 8,
+      "late_days": 19
+    },
+    {
+      "method": "lightgbm",
+      "scheme": "UNIT",
+      "metric": "nmae",
+      "gaps": {
+        "pilot_late": 0.06623984863358065,
+        "pilot_week": 0.10265976771738027,
+        "ripple": -0.07382155889442603,
+        "uncontrolled": 0.08026694868299589
+      },
+      "sensitivity": {
+        "pilot_week_vs_ripple": {
+          "change": 0.17648132661180632,
+          "positive_pairs": 7,
+          "pairs": 11,
+          "leave_one_pair_out": [
+            0.09026420401293105,
+            0.21300874238233355
+          ]
+        },
+        "pilot_week_vs_uncontrolled": {
+          "change": 0.022392819034384392,
+          "positive_pairs": 7,
+          "pairs": 11,
+          "leave_one_pair_out": [
+            -0.0012309468927694301,
+            0.04617050768313155
+          ]
+        },
+        "pilot_late_vs_ripple": {
+          "change": 0.14006140752800667,
+          "positive_pairs": 7,
+          "pairs": 11,
+          "leave_one_pair_out": [
+            0.05975670919545846,
+            0.1741872500820019
+          ]
+        },
+        "pilot_late_vs_uncontrolled": {
+          "change": -0.014027100049415238,
+          "positive_pairs": 7,
+          "pairs": 11,
+          "leave_one_pair_out": [
+            -0.050665395775809516,
+            0.03336276357783141
+          ]
+        }
+      },
+      "late_gain_vs_fresh_reference_pct": 0.9432251803714986,
+      "late_gain_vs_legacy_pct": -0.7280006513563864,
+      "late_pair_improvements": 7,
+      "late_day_improvements": 9,
+      "late_days": 19
+    }
+  ],
+  "seasonal": [
+    {
+      "scheme": "DYN",
+      "phase": "pilot_late",
+      "method": "last1",
+      "mae": 0.9360038377192983,
+      "nmae": 0.37999161027242867
+    },
+    {
+      "scheme": "DYN",
+      "phase": "pilot_late",
+      "method": "last168",
+      "mae": 1.1117905701754387,
+      "nmae": 0.4464925243579643
+    },
+    {
+      "scheme": "DYN",
+      "phase": "pilot_late",
+      "method": "profile",
+      "mae": 0.8365559210526317,
+      "nmae": 0.33756711205473744
+    },
+    {
+      "scheme": "DYN",
+      "phase": "pilot_week",
+      "method": "last1",
+      "mae": 1.004781994047619,
+      "nmae": 0.39632412296624914
+    },
+    {
+      "scheme": "DYN",
+      "phase": "pilot_week",
+      "method": "last168",
+      "mae": 1.147778273809524,
+      "nmae": 0.4530895961107927
+    },
+    {
+      "scheme": "DYN",
+      "phase": "pilot_week",
+      "method": "profile",
+      "mae": 0.9915357142857143,
+      "nmae": 0.38576884374422693
+    },
+    {
+      "scheme": "DYN",
+      "phase": "ripple",
+      "method": "last1",
+      "mae": 0.39485546875,
+      "nmae": 0.16164496866594172
+    },
+    {
+      "scheme": "DYN",
+      "phase": "ripple",
+      "method": "last168",
+      "mae": 0.4313767361111111,
+      "nmae": 0.17114234953409083
+    },
+    {
+      "scheme": "DYN",
+      "phase": "ripple",
+      "method": "profile",
+      "mae": 0.3247025462962963,
+      "nmae": 0.1305920449265418
+    },
+    {
+      "scheme": "DYN",
+      "phase": "uncontrolled",
+      "method": "last1",
+      "mae": 0.909833023313492,
+      "nmae": 0.36677794809930886
+    },
+    {
+      "scheme": "DYN",
+      "phase": "uncontrolled",
+      "method": "last168",
+      "mae": 1.0944087921626984,
+      "nmae": 0.44120016854795296
+    },
+    {
+      "scheme": "DYN",
+      "phase": "uncontrolled",
+      "method": "profile",
+      "mae": 0.8295610739087301,
+      "nmae": 0.33332034922181475
+    },
+    {
+      "scheme": "TOU",
+      "phase": "pilot_late",
+      "method": "last1",
+      "mae": 0.6629049707602338,
+      "nmae": 0.35087727125170076
+    },
+    {
+      "scheme": "TOU",
+      "phase": "pilot_late",
+      "method": "last168",
+      "mae": 0.6678271198830409,
+      "nmae": 0.3562306969208111
+    },
+    {
+      "scheme": "TOU",
+      "phase": "pilot_late",
+      "method": "profile",
+      "mae": 0.519703216374269,
+      "nmae": 0.27874928933207516
+    },
+    {
+      "scheme": "TOU",
+      "phase": "pilot_week",
+      "method": "last1",
+      "mae": 0.7681746031746032,
+      "nmae": 0.3909069838216264
+    },
+    {
+      "scheme": "TOU",
+      "phase": "pilot_week",
+      "method": "last168",
+      "mae": 0.7632212301587301,
+      "nmae": 0.41031645101538944
+    },
+    {
+      "scheme": "TOU",
+      "phase": "pilot_week",
+      "method": "profile",
+      "mae": 0.5950148809523809,
+      "nmae": 0.3043385621428707
+    },
+    {
+      "scheme": "TOU",
+      "phase": "ripple",
+      "method": "last1",
+      "mae": 0.47275516975308646,
+      "nmae": 0.28907363227877564
+    },
+    {
+      "scheme": "TOU",
+      "phase": "ripple",
+      "method": "last168",
+      "mae": 0.4753812885802469,
+      "nmae": 0.2851282395662682
+    },
+    {
+      "scheme": "TOU",
+      "phase": "ripple",
+      "method": "profile",
+      "mae": 0.3545533564814815,
+      "nmae": 0.2152792339482179
+    },
+    {
+      "scheme": "TOU",
+      "phase": "uncontrolled",
+      "method": "last1",
+      "mae": 0.9014055059523809,
+      "nmae": 0.49320795512455257
+    },
+    {
+      "scheme": "TOU",
+      "phase": "uncontrolled",
+      "method": "last168",
+      "mae": 0.993390128968254,
+      "nmae": 0.5350694123573326
+    },
+    {
+      "scheme": "TOU",
+      "phase": "uncontrolled",
+      "method": "profile",
+      "mae": 0.7184074900793651,
+      "nmae": 0.38695899540275397
+    },
+    {
+      "scheme": "UNIT",
+      "phase": "pilot_late",
+      "method": "last1",
+      "mae": 0.7381993620414673,
+      "nmae": 0.4873628149834774
+    },
+    {
+      "scheme": "UNIT",
+      "phase": "pilot_late",
+      "method": "last168",
+      "mae": 0.8503171850079745,
+      "nmae": 0.5981167341206043
+    },
+    {
+      "scheme": "UNIT",
+      "phase": "pilot_late",
+      "method": "profile",
+      "mae": 0.6399834529505583,
+      "nmae": 0.44208572476156327
+    },
+    {
+      "scheme": "UNIT",
+      "phase": "pilot_week",
+      "method": "last1",
+      "mae": 0.736650974025974,
+      "nmae": 0.5051520826403973
+    },
+    {
+      "scheme": "UNIT",
+      "phase": "pilot_week",
+      "method": "last168",
+      "mae": 0.8880925324675324,
+      "nmae": 0.6199147087262585
+    },
+    {
+      "scheme": "UNIT",
+      "phase": "pilot_week",
+      "method": "profile",
+      "mae": 0.6911699134199134,
+      "nmae": 0.4768452493567437
+    },
+    {
+      "scheme": "UNIT",
+      "phase": "ripple",
+      "method": "last1",
+      "mae": 0.2962772937710438,
+      "nmae": 0.2065872829625962
+    },
+    {
+      "scheme": "UNIT",
+      "phase": "ripple",
+      "method": "last168",
+      "mae": 0.33773440656565656,
+      "nmae": 0.22813819361808488
+    },
+    {
+      "scheme": "UNIT",
+      "phase": "ripple",
+      "method": "profile",
+      "mae": 0.24223032407407408,
+      "nmae": 0.16241325392044914
+    },
+    {
+      "scheme": "UNIT",
+      "phase": "uncontrolled",
+      "method": "last1",
+      "mae": 0.7396204004329004,
+      "nmae": 0.5375242929133909
+    },
+    {
+      "scheme": "UNIT",
+      "phase": "uncontrolled",
+      "method": "last168",
+      "mae": 0.8138837932900433,
+      "nmae": 0.5822836954604709
+    },
+    {
+      "scheme": "UNIT",
+      "phase": "uncontrolled",
+      "method": "profile",
+      "mae": 0.6173264339826839,
+      "nmae": 0.43998203610682474
+    }
+  ],
+  "alternative_weather_coverage": {
+    "rule": "Previous 24-hour mean observed temperature at issue up to one hour before local midnight <=0 °C. Availability only.",
+    "days_by_year": {
+      "2023": 18,
+      "2024": 18
+    },
+    "episodes": [
+      {
+        "start": "2023-01-20",
+        "end": "2023-01-24",
+        "days": 5
+      },
+      {
+        "start": "2023-01-27",
+        "end": "2023-01-28",
+        "days": 2
+      },
+      {
+        "start": "2023-01-31",
+        "end": "2023-01-31",
+        "days": 1
+      },
+      {
+        "start": "2023-02-08",
+        "end": "2023-02-12",
+        "days": 5
+      },
+      {
+        "start": "2023-02-28",
+        "end": "2023-03-01",
+        "days": 2
+      },
+      {
+        "start": "2023-12-03",
+        "end": "2023-12-05",
+        "days": 3
+      },
+      {
+        "start": "2024-01-09",
+        "end": "2024-01-15",
+        "days": 7
+      },
+      {
+        "start": "2024-01-17",
+        "end": "2024-01-17",
+        "days": 1
+      },
+      {
+        "start": "2024-01-20",
+        "end": "2024-01-22",
+        "days": 3
+      },
+      {
+        "start": "2024-01-30",
+        "end": "2024-01-30",
+        "days": 1
+      },
+      {
+        "start": "2024-11-23",
+        "end": "2024-11-23",
+        "days": 1
+      },
+      {
+        "start": "2024-12-27",
+        "end": "2024-12-31",
+        "days": 5
+      }
+    ]
+  }
+}

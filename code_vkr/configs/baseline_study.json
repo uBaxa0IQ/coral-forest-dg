@@ -1,0 +1,52 @@
+{
+  "name": "BDG2 source-tuned boosting baselines with causal history",
+  "seed": 11,
+  "final_seeds": [
+    11,
+    29
+  ],
+  "methods": [
+    "lightgbm",
+    "catboost",
+    "hist_gbdt"
+  ],
+  "workers": 2,
+  "threads_per_worker": 4,
+  "minimum_history": 126,
+  "pool_per_building": 1500,
+  "paired_hours_per_building": 300,
+  "tuning_rows": 200000,
+  "validation_rows": 30000,
+  "final_rows": 1000000,
+  "candidate_count": 12,
+  "early_stopping_rounds": 50,
+  "inner_windows": [
+    {
+      "train_end": "2016-06-30",
+      "start": "2016-07-01",
+      "end": "2016-10-01"
+    },
+    {
+      "train_end": "2016-09-30",
+      "start": "2016-10-01",
+      "end": "2016-12-31"
+    }
+  ],
+  "final_train_end": "2016-12-31",
+  "test_start": "2017-01-01",
+  "selection_metric": "mean over two inner site-time folds of mean per-building NMAE; zero-mean buildings excluded and counted",
+  "calibration_training_sizes": [
+    200000,
+    1000000
+  ],
+  "references": [
+    "persistence_1",
+    "persistence_24",
+    "persistence_168"
+  ],
+  "literature_review": "vkr/literature_review.md",
+  "interpretation": "Source-only nested site/time model selection; all eligible 2017 hours for unseen sites; matched 300-hour-per-building sample for seen/unseen comparison. Previously inspected BDG2 sites, not a fresh confirmatory holdout. Training uses representative balanced source samples with explicit caps, not every available 2016 hour.",
+  "screen_rows": 50000,
+  "screen_rounds": 100,
+  "retain_candidates": 3
+}

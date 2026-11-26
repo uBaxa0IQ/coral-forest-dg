@@ -1,0 +1,28 @@
+{
+  "name": "BDG2 benchmark survey with building-disjoint domain controls",
+  "seed": 11,
+  "final_seeds": [11, 29],
+  "axes": ["site", "usage"],
+  "horizons": [1, 24],
+  "workers": 2,
+  "threads": 4,
+  "target_building_fraction": 0.25,
+  "minimum_target_buildings": 3,
+  "minimum_usage_buildings": 18,
+  "minimum_usage_sites": 5,
+  "test_days_per_month": 4,
+  "screen_rows": 50000,
+  "screen_rounds": 100,
+  "retain_candidates": 2,
+  "refine_rows": 150000,
+  "final_rows": 500000,
+  "maximum_rounds": 1000,
+  "early_stopping": 50,
+  "calibration_rounds": 100,
+  "inner_windows": [
+    {"train_end": "2016-06-30", "start": "2016-07-01", "end": "2016-10-01"},
+    {"train_end": "2016-09-30", "start": "2016-10-01", "end": "2016-12-31"}
+  ],
+  "train_end": "2016-12-31",
+  "interpretation": "Exploratory choice of meaningful benchmark, not independent confirmation. Test buildings excluded from both known and unseen training. Hyperparameters selected using unseen-condition source domains only and shared with known-domain control. All four predefined settings reported. Hourly one-step and fixed midnight 24-output direct forecasting are different tasks."
+}

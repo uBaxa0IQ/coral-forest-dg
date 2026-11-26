@@ -1,0 +1,177 @@
+{
+  "config": {
+    "run_id": "lamb_transfer_v1",
+    "seed": 11,
+    "seeds": [
+      11,
+      29
+    ],
+    "variants": [
+      "base",
+      "profile"
+    ],
+    "source_buildings": 150,
+    "historical_final_rows": 180000,
+    "paired_max_rows_per_building": 1200,
+    "cv_row_cap": 150000,
+    "maximum_rounds": 1000,
+    "early_stopping": 50,
+    "threads": 4,
+    "maximum_estimated_hours": 24,
+    "train_end": "2016-12-31",
+    "destinations": [
+      "Lamb",
+      "Robin",
+      "Wolf"
+    ],
+    "inner_windows": [
+      {
+        "train_end": "2016-06-30",
+        "start": "2016-07-01",
+        "end": "2016-10-01"
+      },
+      {
+        "train_end": "2016-09-30",
+        "start": "2016-10-01",
+        "end": "2016-12-31"
+      }
+    ],
+    "gate": {
+      "minimum_pp": 1.0,
+      "minimum_relative": 10.0,
+      "minimum_positive": 5
+    },
+    "scope": "Exploratory ordinary boosting; historical targets already inspected; no novel DG method"
+  },
+  "candidates": [
+    {
+      "candidate": 0,
+      "target": "last",
+      "loss": "absolute",
+      "leaves": 63,
+      "rate": 0.05,
+      "minimum": 40
+    },
+    {
+      "candidate": 1,
+      "target": "day",
+      "loss": "absolute",
+      "leaves": 63,
+      "rate": 0.05,
+      "minimum": 40
+    },
+    {
+      "candidate": 2,
+      "target": "direct",
+      "loss": "absolute",
+      "leaves": 63,
+      "rate": 0.05,
+      "minimum": 40
+    },
+    {
+      "candidate": 3,
+      "target": "day",
+      "loss": "squared",
+      "leaves": 63,
+      "rate": 0.05,
+      "minimum": 40
+    },
+    {
+      "candidate": 4,
+      "target": "last",
+      "loss": "squared",
+      "leaves": 63,
+      "rate": 0.05,
+      "minimum": 40
+    },
+    {
+      "candidate": 5,
+      "target": "day",
+      "loss": "absolute",
+      "leaves": 31,
+      "rate": 0.1,
+      "minimum": 80
+    }
+  ],
+  "hashes": {
+    "code_vkr\\tools\\run_lamb_transfer.py": "cd9efbfe93fa1af38af52429f4e1ee6b74b283486f82b0e95176088c926fc7dd",
+    "code_vkr\\uv.lock": "35a144d8072fcd104560c3553dde7ea14e0a68652b1c4358541f958285f5089b",
+    "code_vkr\\runs\\source_diversity_v1\\prepared\\manifest.json": "f34c0a5fddc09fa04af74d3d9aec7d19d9ac09e6e1d5d950b8d6331a80515272",
+    "code_vkr\\runs\\scenario_survey_v1\\prepared\\manifest.json": "5e9017bb4adf1917fbc3bf1307d7f246c9e76e6c9f8024e4ce4a3060d7da8dfc",
+    "vkr\\results\\scenario_survey_v1\\cohort.csv": "17a65e8f1bbc24c98bee698257a941a0fc1db03e052532bc3dc3ce33de3429b1",
+    "code_vkr\\data\\bdg2\\metadata\\metadata.csv": "992d0b29f24f96ad4332bc4dbb534b7bdd7dd2689aad093f94e93068ecddca02",
+    "vkr\\lamb_transfer_protocol.md": "5fd92962e37edd486fc75c42452fb17cf84203ad87d38f08fcef23408448c808",
+    "code_vkr\\src\\vkr_energy\\__init__.py": "71d227f2baa753ecbbf55bd71c8bbc8b4eafd34dbda27a2f04f3d172dd2c2ea1",
+    "code_vkr\\src\\vkr_energy\\audit.py": "555ac0da4261ad2489df9c8b08eb25be2c5442367b8004d5eec6227c9692550b",
+    "code_vkr\\src\\vkr_energy\\baselines\\__init__.py": "5629e4cabfb7e0c15ec504902f3cdbf7721eeed6ed8d008cff39d8264cff3dbb",
+    "code_vkr\\src\\vkr_energy\\baselines\\data.py": "7241dcff96adc7e90bc9e0aca1ec31dd5b23463981e4017601dcea137488263b",
+    "code_vkr\\src\\vkr_energy\\baselines\\engine.py": "0ebb5fed9317acdd619ed9eafc50b6994772a454b0507e3130ec4cc6a042b8b9",
+    "code_vkr\\src\\vkr_energy\\baselines\\features.py": "9a07a458cc696c3ebdc43ca55fa996d1983fa1c696e3d9f80cbab2b575a839d0",
+    "code_vkr\\src\\vkr_energy\\baselines\\metrics.py": "03c70dcae684f59c1a189fc82bca09f7f889ca3186b2ebeabd275119671b4127",
+    "code_vkr\\src\\vkr_energy\\baselines\\models.py": "d91473ae896f21bba447f092376eb571b722a2db088f4d32d02de0e0abe67959",
+    "code_vkr\\src\\vkr_energy\\baselines\\report.py": "8a8f4d0311fe1ebca0d41f8d738aff5a3cb8a3f5ad5a6e9c41f6c777528aa47e",
+    "code_vkr\\src\\vkr_energy\\data.py": "5aaf6d758117eaa69baa02af1c4c98f22c4fd06973d3d39fc887dd535ed1a16e",
+    "code_vkr\\src\\vkr_energy\\diversity\\__init__.py": "cf0e8586f78ddefae7f09943359f22f9b9b4ca921f05ff6ffef1447b68d8ca6c",
+    "code_vkr\\src\\vkr_energy\\diversity\\data.py": "c6e5a8c31d3aae833fe9c59502257ec0e1914fa1b3734e271b07c0f3669d53ab",
+    "code_vkr\\src\\vkr_energy\\diversity\\engine.py": "6e49ea5a95d3f61d5cf85e78d23d2eb2cee4140587a2a68e908eb8847f787737",
+    "code_vkr\\src\\vkr_energy\\diversity\\report.py": "a2bb0cae5049d154530366ec1c49c9f422542f1711d3b26134a6f7c2e09e01bb",
+    "code_vkr\\src\\vkr_energy\\frontier\\__init__.py": "7945d2b9c956b10badb3f048086a16de455be0227a667efb800771fb93c8a3b4",
+    "code_vkr\\src\\vkr_energy\\frontier\\data.py": "4a30f82dc751ecf0a6ed9fef053f7bd0cdd0415a174a3e28ee472e193cb4e873",
+    "code_vkr\\src\\vkr_energy\\frontier\\engine.py": "3f1e3a9b332886fc4f6d5c29c724a331cea75693d9b46ce999fecc0b8f4f9931",
+    "code_vkr\\src\\vkr_energy\\frontier\\models.py": "d2fe1c473a7a407a6c47b176c9915317a7c7f8166f2dbc132177f181bd54d37a",
+    "code_vkr\\src\\vkr_energy\\frontier\\report.py": "1c21ce1c7a7017de63087bbca857d2d4ca9adc8662d858fe06d9c42a6382bb7d",
+    "code_vkr\\src\\vkr_energy\\history\\__init__.py": "e16103ce9417f1f1aa69654a640db6d284d18fcc234dfcd011f51228e7832a52",
+    "code_vkr\\src\\vkr_energy\\history\\experiment.py": "360da8a4d6d9a77ce9765fd2d3e432553f345c135fa456c4d46582fa80a339bc",
+    "code_vkr\\src\\vkr_energy\\history\\features.py": "cbb68a6cba7ea3706847c6a5ba4dc3c31ccb39cab3d2edd0fffe8b853cb9bbd6",
+    "code_vkr\\src\\vkr_energy\\hourly_audit.py": "683572bd4ccb2690574965b9ce86a5758690d70e4cb4d03dd59eb93cb66db1bd",
+    "code_vkr\\src\\vkr_energy\\lamb_transfer.py": "fb9dcaf7f3f170a61dcf323ed56984c56be5b926610c23865e2a9058b2e2b21d",
+    "code_vkr\\src\\vkr_energy\\methods\\__init__.py": "a67c8227ad22fe87cf87558eedf1074f6a22a50743f9a01f8a5db78cdfb13030",
+    "code_vkr\\src\\vkr_energy\\methods\\anchor.py": "8a6597e230a3ac993a5c37ae0af2ebb6940a46b8438472f98c3dba322de9360a",
+    "code_vkr\\src\\vkr_energy\\methods\\base.py": "e7c1288e671d56ff290944ec4fdfabe4ebc7da1b8f42f9d8df4b31fca5636bb8",
+    "code_vkr\\src\\vkr_energy\\methods\\catboost.py": "6b138dd1b1b5584c92deaf94568176c72bdfb83214cd011c0af8a4481535eeab",
+    "code_vkr\\src\\vkr_energy\\methods\\directional_era.py": "227902ce3a3163620f4832278e2d3bdab499bd9a942635629ce0d6026c475164",
+    "code_vkr\\src\\vkr_energy\\methods\\era.py": "8419244937be7b890843b719faff880d51bf2e57ab4182bb3fe5f4dcf376f53d",
+    "code_vkr\\src\\vkr_energy\\methods\\hist_gbdt.py": "fba68c99ee8df554d28e8f2e134cced00974e9142def9a0b34f55d06b96e92ad",
+    "code_vkr\\src\\vkr_energy\\methods\\lightgbm.py": "434f80de67429747258c77ecefb36477885b76d3c86031d077d399098e84e071",
+    "code_vkr\\src\\vkr_energy\\metrics.py": "367254cb7b8e195abc94703a1cb47daeea7179df6593c4c10d2f4eeba78105b2",
+    "code_vkr\\src\\vkr_energy\\profile_transfer.py": "66686f976700785e24243a9362c9c828263c270aeb7578979e8519c7b1d04880",
+    "code_vkr\\src\\vkr_energy\\real_transfer.py": "095fc1f29ba4c9dc6e4f0c5ac8058b9e437f216bfb973f62c60c4032fc805d41",
+    "code_vkr\\src\\vkr_energy\\scenarios\\__init__.py": "ceb909de95a3d3ac7aa3d7514b070dd16c6295c06fe4af497de283dd0b86b6f6",
+    "code_vkr\\src\\vkr_energy\\scenarios\\data.py": "60f573a70bf90a430ceb253a821c2761b62010f493a19bd1c89520ffa2533dae",
+    "code_vkr\\src\\vkr_energy\\scenarios\\engine.py": "7d6aebe6e14772a70f20eaa7fedf3db19b6af1bb499b0dd5da94f5f5459a3244",
+    "code_vkr\\src\\vkr_energy\\scenarios\\features.py": "1721d9cdbba97184ddac68eff30e2cc0cbde768ed5931b2d792853b0c094c963",
+    "code_vkr\\src\\vkr_energy\\scenarios\\models.py": "7c2b74fe869d8f5cfc218d5f44deb4c62d674342f1f7a58e054e6f681685788f",
+    "code_vkr\\src\\vkr_energy\\scenarios\\report.py": "1addc3f4222bb2fb1e9dc3771773730b3d18b10dc45d16695b00bbf6c95c0df2",
+    "code_vkr\\src\\vkr_energy\\study\\__init__.py": "9926e5cb2f7ee2b9c8bee22fdadfff19a68c6f129e38470bc10012fd91558706",
+    "code_vkr\\src\\vkr_energy\\study\\calibration.py": "41b540c73bb583c6bc40e9e5d9f6f7dbb7330758406119e9f21c8b2818b0079d",
+    "code_vkr\\src\\vkr_energy\\study\\common.py": "828b831605ae6d016662d7c1947d0e9b9815b9fc812d4c8d60051ccf5f5cdf19",
+    "code_vkr\\src\\vkr_energy\\study\\data.py": "c80ee62abe01cb74814fda9bf5e66e0294b2b28ead69d04aba3e322957bc1159",
+    "code_vkr\\src\\vkr_energy\\study\\design.py": "615462ec0b3ffdafe03a9a7d2ad6f29d011e57055246f2cc54a96653227b01f3",
+    "code_vkr\\src\\vkr_energy\\study\\engine.py": "51f9e98b98b55b3969b592631bf56d03f51235926d9c80bdf39d53252fb7fc91",
+    "code_vkr\\src\\vkr_energy\\study\\models.py": "535d8a94c9f84b2ffe5f3bdd3c8d4a5d2cb774cf7789a4c3c641175d385d0430",
+    "code_vkr\\runs\\scenario_survey_v1\\prepared\\h24_pool_Bear.parquet": "568ff7761bdd1bdaaa47fa964f03ca9493df7ccc5ba88b1b1bbd14349d641d40",
+    "code_vkr\\runs\\scenario_survey_v1\\prepared\\h24_test_Bear.parquet": "50aabfb1379f2c7dd3a842a73ac0fcdc45e281feb65dc4846752df39e5aada5f",
+    "code_vkr\\runs\\scenario_survey_v1\\prepared\\h24_pool_Bull.parquet": "19d62f8667b2e6521fa9fcbde5feaed31c007cdaf3ed39dfc83322a6e7f86ebf",
+    "code_vkr\\runs\\scenario_survey_v1\\prepared\\h24_test_Bull.parquet": "720a9c493fa3be54d52cf240cfa47b8292631b78e5654de3fb7dbac4d1074e85",
+    "code_vkr\\runs\\scenario_survey_v1\\prepared\\h24_pool_Eagle.parquet": "ab1245f0e161bb8494da1f1cb5253adbd4462ed33868b2321a4a321c9d2d718b",
+    "code_vkr\\runs\\scenario_survey_v1\\prepared\\h24_test_Eagle.parquet": "eca38ce0f926eb5399a7aac404449dd338751faa6c79ddac17f4f593a9e8ecfc",
+    "code_vkr\\runs\\scenario_survey_v1\\prepared\\h24_pool_Fox.parquet": "6902118e7d89f79e5538ba489cafcae993bafe066ca0f814923b1b8936f10b61",
+    "code_vkr\\runs\\scenario_survey_v1\\prepared\\h24_test_Fox.parquet": "7a60b04873638487dfe06871bd0025dbb688477291e1201c2f3bff0763d4a606",
+    "code_vkr\\runs\\scenario_survey_v1\\prepared\\h24_pool_Gator.parquet": "fec050a74768eb42cd5bb8dcc65f105ca268d07b0cf8fc203b1f927e4faae689",
+    "code_vkr\\runs\\scenario_survey_v1\\prepared\\h24_test_Gator.parquet": "c495c54545607b2fe340203f78ffe755dbb4a81d5564217f30e14709ce5e9b86",
+    "code_vkr\\runs\\scenario_survey_v1\\prepared\\h24_pool_Hog.parquet": "d44cbdd001c79fb3513239ed38531429816af042044d7c219652ddd6c4123136",
+    "code_vkr\\runs\\scenario_survey_v1\\prepared\\h24_test_Hog.parquet": "2816e455a32a4524c86caafe351475d1db4a650e62d3ddfb970edcb5ff5c4c47",
+    "code_vkr\\runs\\scenario_survey_v1\\prepared\\h24_pool_Lamb.parquet": "619671d36bd1e75724bf90c1a2fe62cc5971d4c5d1790d772f72f4e9279a0a36",
+    "code_vkr\\runs\\scenario_survey_v1\\prepared\\h24_test_Lamb.parquet": "a04c76b211116cd8ae4927a870419e51d6bb696f538fe754b542cbabfb55af21",
+    "code_vkr\\runs\\scenario_survey_v1\\prepared\\h24_pool_Moose.parquet": "666642e01b3203e2042d33d74d20ffe42a1173b6f19f3d0dbe4160c39b8307bf",
+    "code_vkr\\runs\\scenario_survey_v1\\prepared\\h24_test_Moose.parquet": "f6cb7dced3690586069d4d15ccc1c2572ebf40a1540ffc2b8e5818daea0f8527",
+    "code_vkr\\runs\\scenario_survey_v1\\prepared\\h24_pool_Peacock.parquet": "10ac98315738c18c57e7284c685e149de162655e899d6535337a656c7ece5cb7",
+    "code_vkr\\runs\\scenario_survey_v1\\prepared\\h24_test_Peacock.parquet": "766a3ed8f98f2126dfecc7b7e5890a028e11474635df6a518f52fd0748828dfc",
+    "code_vkr\\runs\\scenario_survey_v1\\prepared\\h24_pool_Rat.parquet": "f57184b48382adc1e91cdabd14ce4ee7ed5cddc0e73b8392c2943eb15d8cb89f",
+    "code_vkr\\runs\\scenario_survey_v1\\prepared\\h24_test_Rat.parquet": "a9bae6cd5c028cc9f9fb1de7a52a0c0343293125a14a1cacdc551f3454de26d8",
+    "code_vkr\\runs\\scenario_survey_v1\\prepared\\h24_pool_Robin.parquet": "63cbfcaa6264f4c6aedd49dc5fe878f92b6b667222d14959264de6992511cdb1",
+    "code_vkr\\runs\\scenario_survey_v1\\prepared\\h24_test_Robin.parquet": "f746963865e49cb7580f42beec089d49c294c8352f749260c45f67c358e26f95",
+    "code_vkr\\runs\\scenario_survey_v1\\prepared\\h24_pool_Wolf.parquet": "4e671cca66c7e120c655f565052ee58ea7307e4facdee0c492efd24b0fe4860c",
+    "code_vkr\\runs\\scenario_survey_v1\\prepared\\h24_test_Wolf.parquet": "2a3e00055f88fde353a23e183c5dcd427956d50d6db527ae788cd130e92a1157"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "name": "BDG2 literature-inspired history recipes, exploratory comparison",
+  "seed": 11,
+  "threads": 2,
+  "minimum_history_observations_of_168": 126,
+  "train_start": "2016-01-01",
+  "train_end_exclusive": "2016-09-30",
+  "validation_start": "2016-10-01",
+  "validation_end_exclusive": "2016-12-31",
+  "test_start": "2017-01-01",
+  "test_end_exclusive": "2018-01-01",
+  "training_pool_per_building": 180,
+  "validation_pool_per_building": 50,
+  "test_hours_per_building": 300,
+  "max_training_rows": 100000,
+  "max_validation_rows": 20000,
+  "early_stopping_rounds": 50,
+  "recipes": {
+    "heew76_residual": {
+      "n_estimators": 1200,
+      "learning_rate": 0.03,
+      "num_leaves": 63,
+      "max_depth": -1,
+      "min_child_samples": 60,
+      "subsample": 0.85,
+      "colsample_bytree": 0.85,
+      "reg_alpha": 0.05,
+      "reg_lambda": 0.1
+    },
+    "buildingsbench168_direct": {
+      "n_estimators": 100,
+      "learning_rate": 0.1,
+      "num_leaves": 31,
+      "max_depth": -1,
+      "min_child_samples": 20
+    }
+  },
+  "original_repositories": {
+    "HEEW": {
+      "url": "https://github.com/hykssll/Cross-BUilding",
+      "commit": "f3efe03315e5a4faaf93da63f84d2264bd316c64",
+      "note": "Independent implementation from paper and inspected code; generated primary_feature_columns.txt is absent upstream. Our 76 BDG2 features are not claimed to be the original list."
+    },
+    "BuildingsBench": {
+      "url": "https://github.com/NatLabRockies/BuildingsBench",
+      "commit": "4652f161b42b90404e60dd832e2315095e400c15",
+      "note": "Borrow 168 lag inputs and 100-tree LightGBM; pooled cross-site one-hour task replaces per-building six-month training and recursive 24-hour forecasts. No Transformer or synthetic pretraining."
+    }
+  },
+  "interpretation": "Exploratory adaptation on previously inspected BDG2 sites. Same target-hour sample for both recipes and persistence. No exhaustive tuning, no publication-score replication, no fresh confirmatory holdout. Sampled test hours are rolled one-step forecasts with observed intervening history, not a free-running annual forecast."
+}

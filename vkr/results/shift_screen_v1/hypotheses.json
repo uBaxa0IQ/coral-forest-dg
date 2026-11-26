@@ -1,0 +1,766 @@
+[
+  {
+    "id": "S01",
+    "title": "Новая площадка",
+    "category": "A. География и коллекции",
+    "datasets": "BDG2, HEEW",
+    "stage": "Ранее или в близкой постановке",
+    "description": "Много площадок BDG2 и одинаковые цели. При сильной истории средний разрыв мал.",
+    "runs": [],
+    "references": [
+      "scenario_survey_v1/results_brief.md"
+    ]
+  },
+  {
+    "id": "S02",
+    "title": "Новый город одной коллекции",
+    "category": "A. География и коллекции",
+    "datasets": "EWELD",
+    "stage": "Требуется подготовка",
+    "description": "EWELD имеет 12/372/2 счётчика в городах до отраслевого отбора. Сопоставимый трёхгородской набор пока недостаточен.",
+    "runs": [],
+    "references": []
+  },
+  {
+    "id": "S03",
+    "title": "Другой климатический регион",
+    "category": "A. География и коллекции",
+    "datasets": "EnerNOC, BDG2, ResStock",
+    "stage": "Ранее или в близкой постановке",
+    "description": "Пять климатов в ResCast. Реальный климатический перенос по географии зданий требует отдельного контроля.",
+    "runs": [],
+    "references": [
+      "rescast_climate_v2/results_brief.md"
+    ]
+  },
+  {
+    "id": "S04",
+    "title": "Другой оператор",
+    "category": "A. География и коллекции",
+    "datasets": "EnerNOC, DGS, BDG2",
+    "stage": "Требуется подготовка",
+    "description": "Проверка школы между коллекциями есть в S05; для изоляции оператора нужны общие период, тип и подтверждённые каналы DGS/EnerNOC.",
+    "runs": [],
+    "references": []
+  },
+  {
+    "id": "S05",
+    "title": "Один тип зданий в другой стране",
+    "category": "A. География и коллекции",
+    "datasets": "PSS, DGS, BDG2 Education, Drammen",
+    "stage": "Модельная проверка в этой серии",
+    "description": "BDG2 K-12 → PSS, одна часть BDG2 и одна школьная коллекция PSS. Страна, годы и оператор меняются одновременно.",
+    "runs": [
+      "S05_bdg2_to_pss_schools"
+    ],
+    "references": [
+      "shift_screen_v1/S05_bdg2_to_pss_schools/summary.csv"
+    ]
+  },
+  {
+    "id": "S06",
+    "title": "Дома в других странах",
+    "category": "A. География и коллекции",
+    "datasets": "LCL, REFIT, Ausgrid, Prayas, CEEW, RSL; PRECON/REWDP после получения",
+    "stage": "Ранее или в близкой постановке",
+    "description": "Разведочный межколлекционный жилой перенос. Страна связана с составом коллекции, сезоном и приборами.",
+    "runs": [],
+    "references": [
+      "real_transfer_pilot_v1/results_brief.md"
+    ]
+  },
+  {
+    "id": "S07",
+    "title": "Новый район внутри страны",
+    "category": "A. География и коллекции",
+    "datasets": "Prayas, CEEW, DTH, Norwegian, RSL",
+    "stage": "Модельная проверка в этой серии",
+    "description": "Два района CEEW, исходные трёхминутные файлы за 2020 год. Одинаковые даты обучения.",
+    "runs": [
+      "S07_ceew_districts"
+    ],
+    "references": [
+      "shift_screen_v1/S07_ceew_districts/summary.csv"
+    ]
+  },
+  {
+    "id": "S08",
+    "title": "Новая популяция зданий одного типа",
+    "category": "A. География и коллекции",
+    "datasets": "HEAPO, PSS, EnerNOC, RSL",
+    "stage": "Ранее или в близкой постановке",
+    "description": "Сравнения BDG2 и новые целевые объекты в текущих опытах. Смена отдельной популяции внутри класса остаётся более узкой гипотезой.",
+    "runs": [],
+    "references": [
+      "scenario_survey_v1/results_brief.md"
+    ]
+  },
+  {
+    "id": "S09",
+    "title": "Новое назначение здания",
+    "category": "B. Назначение и популяция",
+    "datasets": "BDG2, EnerNOC, UNICON",
+    "stage": "Модельная проверка в этой серии",
+    "description": "Офисы и учебные здания BDG2 внутри площадки, история 0, 1 и 7 дней.",
+    "runs": [
+      "S09_bdg2_education_office"
+    ],
+    "references": [
+      "shift_screen_v1/S09_bdg2_education_office/summary.csv"
+    ]
+  },
+  {
+    "id": "S10",
+    "title": "Разные подтипы учебных зданий",
+    "category": "B. Назначение и популяция",
+    "datasets": "DGS, UNICON, BDG2 с детализацией metadata",
+    "stage": "Модельная проверка в этой серии",
+    "description": "Аудитории и лаборатории BDG2, сравнение внутри кампусов.",
+    "runs": [
+      "S10_bdg2_teaching_lab"
+    ],
+    "references": [
+      "shift_screen_v1/S10_bdg2_teaching_lab/summary.csv"
+    ]
+  },
+  {
+    "id": "S11",
+    "title": "Офисы → здания круглосуточного режима",
+    "category": "B. Назначение и популяция",
+    "datasets": "EnerNOC, BDG2, Drammen",
+    "stage": "Ранее или в близкой постановке",
+    "description": "Круглосуточность эксплуатации не размечена. Офисы и общежития дают близкую проверку назначения.",
+    "runs": [],
+    "references": [
+      "shift_screen_v1/S12_bdg2_office_dorm/status.json"
+    ]
+  },
+  {
+    "id": "S12",
+    "title": "Офисы кампуса → общежития",
+    "category": "B. Назначение и популяция",
+    "datasets": "I-BLEND, UNICON, BDG2",
+    "stage": "Модельная проверка в этой серии",
+    "description": "BDG2, офисы и общежития на общих площадках. Повтор на других зданиях.",
+    "runs": [
+      "S12_bdg2_diverse_dormitory",
+      "S12_bdg2_diverse_dormitory_repeat",
+      "S12_bdg2_diverse_office",
+      "S12_bdg2_office_dorm",
+      "S12_bdg2_office_dorm_repeat"
+    ],
+    "references": [
+      "shift_screen_v1/S12_bdg2_diverse_dormitory/summary.csv",
+      "shift_screen_v1/S12_bdg2_diverse_dormitory_repeat/summary.csv",
+      "shift_screen_v1/S12_bdg2_diverse_office/summary.csv",
+      "shift_screen_v1/S12_bdg2_office_dorm/summary.csv",
+      "shift_screen_v1/S12_bdg2_office_dorm_repeat/summary.csv"
+    ]
+  },
+  {
+    "id": "S13",
+    "title": "Новая отрасль коммерческого потребления",
+    "category": "B. Назначение и популяция",
+    "datasets": "EWELD, EnerNOC",
+    "stage": "Модельная проверка в этой серии",
+    "description": "EWELD CT2, недвижимость и производство. Повтор на других счётчиках и снятие погоды.",
+    "runs": [
+      "S13_eweld_sectors",
+      "S13_eweld_sectors_repeat"
+    ],
+    "references": [
+      "shift_screen_v1/S13_eweld_sectors/summary.csv",
+      "shift_screen_v1/S13_eweld_sectors_repeat/summary.csv"
+    ]
+  },
+  {
+    "id": "S14",
+    "title": "Иной состав портфеля",
+    "category": "B. Назначение и популяция",
+    "datasets": "BDG2, EnerNOC, DGS",
+    "stage": "Модельная проверка в этой серии",
+    "description": "Две смеси офисов и учебных зданий BDG2, оба класса представлены на одинаковых площадках и датах.",
+    "runs": [
+      "S14_bdg2_portfolio"
+    ],
+    "references": [
+      "shift_screen_v1/S14_bdg2_portfolio/summary.csv"
+    ]
+  },
+  {
+    "id": "S15",
+    "title": "Тип жилого здания",
+    "category": "B. Назначение и популяция",
+    "datasets": "HEAPO, RSL, HUE, ResStock",
+    "stage": "Требуется подготовка",
+    "description": "Среди 50 домов подготовленного HEAPO нет квартир; в исходной no-PV когорте только одна. Нужна другая коллекция.",
+    "runs": [],
+    "references": []
+  },
+  {
+    "id": "S16",
+    "title": "Состав домохозяйства",
+    "category": "B. Назначение и популяция",
+    "datasets": "HEAPO, RSL, Prayas; IDEAL survey",
+    "stage": "Модельная проверка в этой серии",
+    "description": "HEAPO, до двух и не менее четырёх жильцов в анкетах. Совпадают станция, тип насоса и дата.",
+    "runs": [
+      "S16_heapo_occupancy"
+    ],
+    "references": [
+      "shift_screen_v1/S16_heapo_occupancy/summary.csv"
+    ]
+  },
+  {
+    "id": "S17",
+    "title": "Тип теплового насоса",
+    "category": "C. Оборудование и конструкция",
+    "datasets": "HEAPO, EoH, ResStock",
+    "stage": "Ранее или в близкой постановке",
+    "description": "HEAPO, воздушные и грунтовые насосы. С коротким окном разрыв в одну сторону 4,9–6,9%.",
+    "runs": [],
+    "references": [
+      "heapo_pump_v1/findings.md"
+    ]
+  },
+  {
+    "id": "S18",
+    "title": "Система распределения тепла",
+    "category": "C. Оборудование и конструкция",
+    "datasets": "HEAPO, EoH",
+    "stage": "Модельная проверка в этой серии",
+    "description": "HEAPO, напольное отопление и радиаторы, малая целевая группа радиаторов.",
+    "runs": [
+      "S18_heapo_emitters"
+    ],
+    "references": [
+      "shift_screen_v1/S18_heapo_emitters/summary.csv"
+    ]
+  },
+  {
+    "id": "S19",
+    "title": "Производство горячей воды",
+    "category": "C. Оборудование и конструкция",
+    "datasets": "HEAPO, EoH",
+    "stage": "Модельная проверка в этой серии",
+    "description": "HEAPO, единственный отмеченный вариант ГВС: насос или электрический водонагреватель. Один целевой дом с электрическим ГВС.",
+    "runs": [
+      "S19_heapo_hot_water"
+    ],
+    "references": [
+      "shift_screen_v1/S19_heapo_hot_water/summary.csv"
+    ]
+  },
+  {
+    "id": "S20",
+    "title": "Наличие собственной генерации",
+    "category": "C. Оборудование и конструкция",
+    "datasets": "Ausgrid, HEAPO, Pecan Street, ResStock",
+    "stage": "Модельная проверка в этой серии",
+    "description": "HEAPO, сетевой импорт с PV и без PV, общая станция, тип насоса и время. Даты установки PV не подтверждены.",
+    "runs": [
+      "S20_heapo_pv"
+    ],
+    "references": [
+      "shift_screen_v1/S20_heapo_pv/summary.csv"
+    ]
+  },
+  {
+    "id": "S21",
+    "title": "Наличие электромобиля",
+    "category": "C. Оборудование и конструкция",
+    "datasets": "HEAPO, Pecan Street, EULP",
+    "stage": "Требуется подготовка",
+    "description": "В подготовленных 50 HEAPO анкета EV показывает 11 True и 39 пропусков. Для внешнего опыта нужна подтверждённая группа без EV.",
+    "runs": [],
+    "references": []
+  },
+  {
+    "id": "S22",
+    "title": "Размер здания",
+    "category": "C. Оборудование и конструкция",
+    "datasets": "EnerNOC, BDG2, HEAPO",
+    "stage": "Модельная проверка в этой серии",
+    "description": "HEAPO, крайние группы площади, по два целевых дома.",
+    "runs": [
+      "S22_heapo_area"
+    ],
+    "references": [
+      "shift_screen_v1/S22_heapo_area/summary.csv"
+    ]
+  },
+  {
+    "id": "S23",
+    "title": "Возраст и конструктивный период",
+    "category": "C. Оборудование и конструкция",
+    "datasets": "BDG2, UNICON, Drammen, ResStock",
+    "stage": "Модельная проверка в этой серии",
+    "description": "BDG2, здания до 1980 года и с 2000 года. Совпадают назначение, площадка и даты источника.",
+    "runs": [
+      "S23_bdg2_building_age"
+    ],
+    "references": [
+      "shift_screen_v1/S23_bdg2_building_age/summary.csv"
+    ]
+  },
+  {
+    "id": "S24",
+    "title": "Технология HVAC/охлаждения",
+    "category": "C. Оборудование и конструкция",
+    "datasets": "ADRENALIN, EnerNOC при наличии metadata, ComStock",
+    "stage": "Требуется подготовка",
+    "description": "Архив ADRENALIN ранее возвращал HTTP 403; нужна доступная коллекция с проверенной технологией HVAC и различимыми каналами.",
+    "runs": [],
+    "references": []
+  },
+  {
+    "id": "S25",
+    "title": "Изменение отопительной кривой",
+    "category": "D. Эксплуатация и управление",
+    "datasets": "HEAPO",
+    "stage": "Модельная проверка в этой серии",
+    "description": "HEAPO, источник с документированным изменением кривой до/после визита. Общие дома и сопоставление наблюдаемой температуры.",
+    "runs": [
+      "S25_heapo_curve"
+    ],
+    "references": [
+      "shift_screen_v1/S25_heapo_curve/summary.csv"
+    ]
+  },
+  {
+    "id": "S26",
+    "title": "Прямое управление оборудованием",
+    "category": "D. Эксплуатация и управление",
+    "datasets": "OrtsNetz",
+    "stage": "Ранее или в близкой постановке",
+    "description": "Опубликованные окна управления в OrtsNetz, действие зависит от схемы.",
+    "runs": [],
+    "references": [
+      "ortsnetz_shift_v1/interpretation.md"
+    ]
+  },
+  {
+    "id": "S27",
+    "title": "Известный тариф по времени суток",
+    "category": "D. Эксплуатация и управление",
+    "datasets": "OrtsNetz, CER",
+    "stage": "Ранее или в близкой постановке",
+    "description": "Тариф документирован; чистая смена тарифа отделена от вмешательства только частично.",
+    "runs": [],
+    "references": [
+      "ortsnetz_shift_v1/interpretation.md"
+    ]
+  },
+  {
+    "id": "S28",
+    "title": "Динамический тариф",
+    "category": "D. Эксплуатация и управление",
+    "datasets": "OrtsNetz",
+    "stage": "Ранее или в близкой постановке",
+    "description": "Есть оценка DYN по опубликованным окнам; опыт других пилотных домов не помог.",
+    "runs": [],
+    "references": [
+      "ortsnetz_shift_v1/interpretation.md"
+    ]
+  },
+  {
+    "id": "S29",
+    "title": "Экспериментально высокая цена",
+    "category": "D. Эксплуатация и управление",
+    "datasets": "iFlex",
+    "stage": "Ранее или в близкой постановке",
+    "description": "Известная экспериментальная цена практически не изменила MAE обычных моделей.",
+    "runs": [],
+    "references": [
+      "iflex_shift_v1/results_brief.md"
+    ]
+  },
+  {
+    "id": "S30",
+    "title": "Закрытие/ограничение доступа",
+    "category": "D. Эксплуатация и управление",
+    "datasets": "UNICON; Drammen с дополнительной документацией",
+    "stage": "Ранее или в близкой постановке",
+    "description": "Закрытие кампусов дало относительный, но не устойчивый абсолютный штраф. Drammen пока требует доступа.",
+    "runs": [],
+    "references": [
+      "unicon_shift_v1/results_brief.md"
+    ]
+  },
+  {
+    "id": "S31",
+    "title": "Учебный период и каникулы",
+    "category": "D. Эксплуатация и управление",
+    "datasets": "PSS, DGS школы, I-BLEND, UNICON",
+    "stage": "Модельная проверка в этой серии",
+    "description": "PSS, каникулы трёх четвертей. Проверка известного календаря и чувствительность к нулям.",
+    "runs": [
+      "S31_pss",
+      "S31_pss_calendar",
+      "S31_pss_positive",
+      "S31_pss_term1",
+      "S31_pss_term2"
+    ],
+    "references": [
+      "shift_screen_v1/S31_pss/summary.csv",
+      "shift_screen_v1/S31_pss_calendar/summary.csv",
+      "shift_screen_v1/S31_pss_positive/summary.csv",
+      "shift_screen_v1/S31_pss_term1/summary.csv",
+      "shift_screen_v1/S31_pss_term2/summary.csv"
+    ]
+  },
+  {
+    "id": "S32",
+    "title": "Изменение присутствия и графика",
+    "category": "D. Эксплуатация и управление",
+    "datasets": "I-BLEND, NEST, IDEAL",
+    "stage": "Требуется подготовка",
+    "description": "Нужны датированные occupancy или графики. Для PSS доступен календарь каникул, прямого учёта посещаемости пока нет.",
+    "runs": [],
+    "references": []
+  },
+  {
+    "id": "S33",
+    "title": "Холод вне обучающей поддержки",
+    "category": "E. Погода и время",
+    "datasets": "HEAPO, OrtsNetz standard, EoH, EWELD",
+    "stage": "Ранее или в близкой постановке",
+    "description": "Холодные эпизоды и новые дома, эффект 1,7% и 3,9% с погодой.",
+    "runs": [],
+    "references": [
+      "ortsnetz_cold_v1/findings.md"
+    ]
+  },
+  {
+    "id": "S34",
+    "title": "Волна жары вне обучающей поддержки",
+    "category": "E. Погода и время",
+    "datasets": "EWELD, BDG2 cooling-когорты, PSS после погоды",
+    "stage": "Ранее или в близкой постановке",
+    "description": "Жара EWELD. При доступной погоде крупный эффект зависит от одного счётчика.",
+    "runs": [],
+    "references": [
+      "eweld_heat_v1/findings.md"
+    ]
+  },
+  {
+    "id": "S35",
+    "title": "Тайфун/шторм",
+    "category": "E. Погода и время",
+    "datasets": "EWELD",
+    "stage": "Модельная проверка в этой серии",
+    "description": "EWELD, основной 2020 год без целевых дат тайфуна. Дополнительный ранний тест содержит один эпизод.",
+    "runs": [
+      "S35_typhoon_early"
+    ],
+    "references": [
+      "shift_screen_v1/S35_typhoon_early/summary.csv"
+    ]
+  },
+  {
+    "id": "S36",
+    "title": "Сильный дождь и ветер",
+    "category": "E. Погода и время",
+    "datasets": "EWELD",
+    "stage": "Требуется подготовка",
+    "description": "В исходной целевой когорте EWELD 2020 нет дат выбранных авторских меток ветра с дождём. Нужны другие годы или города.",
+    "runs": [],
+    "references": [
+      "shift_screen_v1/S36_windy_rain/status.json"
+    ]
+  },
+  {
+    "id": "S37",
+    "title": "Быстрая смена температуры",
+    "category": "E. Погода и время",
+    "datasets": "HEAPO, EWELD, EoH",
+    "stage": "Модельная проверка в этой серии",
+    "description": "EWELD, изменение между двумя прошедшими 24-часовыми средними температуры. Пороги определены на источниках.",
+    "runs": [
+      "S37_temperature_change"
+    ],
+    "references": [
+      "shift_screen_v1/S37_temperature_change/summary.csv"
+    ]
+  },
+  {
+    "id": "S38",
+    "title": "Составной погодный режим",
+    "category": "E. Погода и время",
+    "datasets": "EWELD, BDG2 при наличии влажности",
+    "stage": "Модельная проверка в этой серии",
+    "description": "EWELD, сочетание жары и влажности против прочих размеченных жарких дат.",
+    "runs": [
+      "S38_compound_heat"
+    ],
+    "references": [
+      "shift_screen_v1/S38_compound_heat/summary.csv"
+    ]
+  },
+  {
+    "id": "S39",
+    "title": "Смена сезона",
+    "category": "E. Погода и время",
+    "datasets": "HEAPO, HEEW, EWELD, UNICON",
+    "stage": "Модельная проверка в этой серии",
+    "description": "BDG2, лето против других сезонов на тех же исходных зданиях.",
+    "runs": [
+      "S39_bdg2_summer"
+    ],
+    "references": [
+      "shift_screen_v1/S39_bdg2_summer/summary.csv"
+    ]
+  },
+  {
+    "id": "S40",
+    "title": "Межгодовой перенос",
+    "category": "E. Погода и время",
+    "datasets": "EWELD, HEEW, HEAPO, DGS",
+    "stage": "Модельная проверка в этой серии",
+    "description": "BDG2, предыдущий и текущий год, одни исходные здания и совпадающие дни недели.",
+    "runs": [
+      "S40_bdg2_year"
+    ],
+    "references": [
+      "shift_screen_v1/S40_bdg2_year/summary.csv"
+    ]
+  },
+  {
+    "id": "S41",
+    "title": "Площадка × назначение",
+    "category": "F. Сочетания факторов",
+    "datasets": "BDG2, EnerNOC, DGS",
+    "stage": "Модельная проверка в этой серии",
+    "description": "BDG2, несколько исключённых сочетаний площадка × назначение.",
+    "runs": [
+      "S41_Eagle_education",
+      "S41_Eagle_office",
+      "S41_Fox_education",
+      "S41_Fox_office",
+      "S41_Panther_education",
+      "S41_Panther_office",
+      "S41_Rat_education",
+      "S41_Rat_office"
+    ],
+    "references": [
+      "shift_screen_v1/S41_Eagle_education/summary.csv",
+      "shift_screen_v1/S41_Eagle_office/summary.csv",
+      "shift_screen_v1/S41_Fox_education/summary.csv",
+      "shift_screen_v1/S41_Fox_office/summary.csv",
+      "shift_screen_v1/S41_Panther_education/summary.csv",
+      "shift_screen_v1/S41_Panther_office/summary.csv",
+      "shift_screen_v1/S41_Rat_education/summary.csv",
+      "shift_screen_v1/S41_Rat_office/summary.csv"
+    ]
+  },
+  {
+    "id": "S42",
+    "title": "Регион × оборудование",
+    "category": "F. Сочетания факторов",
+    "datasets": "HEAPO, EoH, ResStock",
+    "stage": "Требуется подготовка",
+    "description": "Станция HEAPO измеряет погоду и сама по себе не определяет независимый географический регион. Нужны подтверждённые регионы, перекрёстные типы и общий период.",
+    "runs": [],
+    "references": []
+  },
+  {
+    "id": "S43",
+    "title": "Назначение × экстремальная погода",
+    "category": "F. Сочетания факторов",
+    "datasets": "EWELD, BDG2",
+    "stage": "Модельная проверка в этой серии",
+    "description": "EWELD, сочетания недвижимость × жара и производство × жара.",
+    "runs": [
+      "S43_eweld_manufacturing",
+      "S43_eweld_real_estate"
+    ],
+    "references": [
+      "shift_screen_v1/S43_eweld_manufacturing/summary.csv",
+      "shift_screen_v1/S43_eweld_real_estate/summary.csv"
+    ]
+  },
+  {
+    "id": "S44",
+    "title": "Тепловой насос × холод",
+    "category": "F. Сочетания факторов",
+    "datasets": "HEAPO, EoH, ResStock",
+    "stage": "Требуется подготовка",
+    "description": "В замороженных стадиях HEAPO нет совместного перекрытия двух типов в холодные даты с выбранной поддержкой. Нужна новая когорта или EoH.",
+    "runs": [],
+    "references": []
+  },
+  {
+    "id": "S45",
+    "title": "Площадь × климат",
+    "category": "F. Сочетания факторов",
+    "datasets": "EnerNOC, BDG2, ComStock",
+    "stage": "Требуется подготовка",
+    "description": "Нужно составить пересечение площади и внешне определённых географических климатов, с общими назначениями и годами. S22 и S03 проверяют факторы отдельно.",
+    "runs": [],
+    "references": []
+  },
+  {
+    "id": "S46",
+    "title": "PV × регион",
+    "category": "F. Сочетания факторов",
+    "datasets": "Ausgrid, Pecan Street, ResStock; HEAPO при подходящих группах",
+    "stage": "Требуется подготовка",
+    "description": "Нужны оба PV-режима в нескольких регионах и единая цель импорта. Скачанные Ausgrid и HEAPO используют разные измерения и составы.",
+    "runs": [],
+    "references": []
+  },
+  {
+    "id": "S47",
+    "title": "Новая площадка × новый режим работы",
+    "category": "F. Сочетания факторов",
+    "datasets": "PSS/DGS с календарём, UNICON, NEST при нескольких площадках",
+    "stage": "Требуется подготовка",
+    "description": "Каникулы PSS наблюдаются в одном операторском наборе, независимый сравнимый школьный календарь и каналы второго оператора пока не согласованы.",
+    "runs": [],
+    "references": []
+  },
+  {
+    "id": "S48",
+    "title": "Тип дома × EV/дополнительный прибор",
+    "category": "F. Сочетания факторов",
+    "datasets": "HEAPO, Pecan Street, ResStock",
+    "stage": "Требуется подготовка",
+    "description": "Отдельной квартиры в подготовленных HEAPO нет, отрицательная EV-метка неизвестна. Не сформировано перекрытие пары факторов.",
+    "runs": [],
+    "references": []
+  },
+  {
+    "id": "S49",
+    "title": "Доступная история 0/1/3/7 дней",
+    "category": "G. Условия наблюдения",
+    "datasets": "Все совместимые ряды",
+    "stage": "Ранее или в близкой постановке",
+    "description": "0/1/3/7 дней ранее проверены на BDG2; текущая серия содержит доп. истории 0/1/7.",
+    "runs": [],
+    "references": [
+      "notebook_cold_start_v1/status.json"
+    ]
+  },
+  {
+    "id": "S50",
+    "title": "Реальные пропуски телеметрии",
+    "category": "G. Условия наблюдения",
+    "datasets": "DGS, EWELD, PSS, smart-meter коллекции",
+    "stage": "Требуется подготовка",
+    "description": "Подтверждены реальные пропуски PSS и восстановление EWELD. Нужны случаи с пропуском только в истории, одинаково наблюдаемой целью и моделями с missing-aware входом.",
+    "runs": [],
+    "references": []
+  },
+  {
+    "id": "S51",
+    "title": "Иная частота наблюдения",
+    "category": "G. Условия наблюдения",
+    "datasets": "REFIT, Ausgrid, LCL, HEAPO",
+    "stage": "Требуется подготовка",
+    "description": "Исходные частоты и целевые часы аудированы в LCL/REFIT/HEAPO. Нужна отдельная пара честного изменения доступной частоты на одних целях.",
+    "runs": [],
+    "references": []
+  },
+  {
+    "id": "S52",
+    "title": "Доступность погоды",
+    "category": "G. Условия наблюдения",
+    "datasets": "Коллекции с погодой плюс отдельный архив forecasts",
+    "stage": "Ранее или в близкой постановке",
+    "description": "Прошлая погода включалась и исключалась на тех же часах EWELD, без архивного выпуска погодного прогноза.",
+    "runs": [],
+    "references": [
+      "shift_screen_v1/S13_eweld_sectors_repeat/status.json"
+    ]
+  },
+  {
+    "id": "S53",
+    "title": "Неполные статические сведения",
+    "category": "G. Условия наблюдения",
+    "datasets": "HEAPO, IDEAL, RSL, BDG2",
+    "stage": "Модельная проверка в этой серии",
+    "description": "Контролируемая абляция площади в BDG2 на фиксированном S12; естественную неполноту ещё нужно проверить.",
+    "runs": [
+      "S53_bdg2_area_ablated"
+    ],
+    "references": [
+      "shift_screen_v1/S53_bdg2_area_ablated/summary.csv"
+    ]
+  },
+  {
+    "id": "S54",
+    "title": "Холодный старт и адаптация",
+    "category": "G. Условия наблюдения",
+    "datasets": "Датасеты с достаточно длинной историей каждого объекта",
+    "stage": "Ранее или в близкой постановке",
+    "description": "Бюджет истории и адаптация исследованы отдельно.",
+    "runs": [],
+    "references": [
+      "short_history_v2/status.json"
+    ]
+  },
+  {
+    "id": "S55",
+    "title": "Симуляция → реальные дома",
+    "category": "H. Симуляции и реальность",
+    "datasets": "ResStock/ResCast → HEAPO/REFIT/Prayas/CEEW",
+    "stage": "Ранее или в близкой постановке",
+    "description": "Есть исходные результаты симуляции и реальные наборы; полный контроль переноса требует сопоставления всех каналов.",
+    "runs": [],
+    "references": [
+      "baseline_source_v1/status.json"
+    ]
+  },
+  {
+    "id": "S56",
+    "title": "Симуляция → реальные коммерческие здания",
+    "category": "H. Симуляции и реальность",
+    "datasets": "ComStock → BDG2/EnerNOC/DGS",
+    "stage": "Требуется подготовка",
+    "description": "Нет готового согласования типов и часов между ComStock и реальной коммерческой коллекцией.",
+    "runs": [],
+    "references": []
+  },
+  {
+    "id": "S57",
+    "title": "Невиданный климат симулятора",
+    "category": "H. Симуляции и реальность",
+    "datasets": "ResStock, ComStock, ResCast",
+    "stage": "Ранее или в близкой постановке",
+    "description": "Проверен климат ResCast, средний разрыв WAPE 29,609% → 30,034%.",
+    "runs": [],
+    "references": [
+      "rescast_climate_v2/results_brief.md"
+    ]
+  },
+  {
+    "id": "S58",
+    "title": "Невиданные параметры HVAC",
+    "category": "H. Симуляции и реальность",
+    "datasets": "ResStock, ComStock",
+    "stage": "Требуется подготовка",
+    "description": "Нужны идентичные климат/нагрузка и явно меняющаяся технология HVAC в симуляторе, с разбиением на независимые прототипы.",
+    "runs": [],
+    "references": []
+  },
+  {
+    "id": "S59",
+    "title": "Изменение оболочки и модернизация",
+    "category": "H. Симуляции и реальность",
+    "datasets": "EULP / End-Use Savings Shapes upgrades",
+    "stage": "Требуется подготовка",
+    "description": "Нужно зафиксировать конкретный релиз и сопоставить базовые модели с модернизацией, не разводя копии одного прототипа по выборкам.",
+    "runs": [],
+    "references": []
+  },
+  {
+    "id": "S60",
+    "title": "Иная политика управления",
+    "category": "H. Симуляции и реальность",
+    "datasets": "BOPTEST, CityLearn",
+    "stage": "Требуется подготовка",
+    "description": "Нужна генерация траекторий разных политик на одинаковой внешней погоде, нагрузке и известных действиях.",
+    "runs": [],
+    "references": []
+  }
+]

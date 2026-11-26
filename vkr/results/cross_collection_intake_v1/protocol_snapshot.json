@@ -1,0 +1,43 @@
+{
+  "config": {
+    "run_id": "cross_collection_intake_v1",
+    "purpose": "Raw data availability and provenance audit only; no forecasting or model-error selection",
+    "files": [
+      {
+        "name": "ideal_documentation.zip",
+        "url": "https://datashare.ed.ac.uk/server/api/core/bitstreams/211b81e0-e1d2-4cda-bf9f-794e0f0a3cd7/content",
+        "bytes": 4607218,
+        "kind": "zip"
+      },
+      {
+        "name": "ideal_metadata.zip",
+        "url": "https://datashare.ed.ac.uk/server/api/core/bitstreams/1d0a6b9d-cc42-40a7-9f7b-43f28dd44bc5/content",
+        "bytes": 369476,
+        "kind": "zip"
+      },
+      {
+        "name": "refit_readme.txt",
+        "url": "https://pure.strath.ac.uk/ws/portalfiles/portal/62090176/RAW_READ_ME_081116.txt",
+        "kind": "text"
+      },
+      {
+        "name": "lcl_partitioned.zip",
+        "url": "https://data.london.gov.uk/download/vqm0d/04feba67-f1a3-4563-98d0-f3071e3d56d1/Partitioned%20LCL%20Data.zip",
+        "bytes": 795722689,
+        "kind": "zip"
+      },
+      {
+        "name": "refit_raw.7z",
+        "url": "https://pure.strath.ac.uk/ws/portalfiles/portal/62090177/REFIT_RAW_081116.7z",
+        "kind": "7z"
+      }
+    ],
+    "maximum_file_bytes": 1500000000,
+    "maximum_zip_member_bytes": 150000000,
+    "lcl_chunk_rows": 200000,
+    "reservation_rule": "SHA256('cross_collection_v1:lcl:' + household_id), integer modulo 5 == 0 reserves a household for later confirmation within the same collection. No claim of a new collection/domain."
+  },
+  "script_sha256": "f13fde83cf4766f29fcbffb3acbbff1b16178fd855d7493db6c060d356f56cb1",
+  "pandas": "2.3.3",
+  "numpy": "1.26.4"
+}

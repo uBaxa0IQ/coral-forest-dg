@@ -1,0 +1,65 @@
+{
+  "config": {
+    "run_id": "notebook_cold_start_v1",
+    "hours": [
+      0,
+      24,
+      72,
+      168
+    ],
+    "methods": [
+      "catboost",
+      "lightgbm"
+    ],
+    "seeds": [
+      412,
+      29,
+      73
+    ],
+    "cv_seed": 412,
+    "days_per_source_building": 24,
+    "inner_folds": 2,
+    "maximum_rounds": 800,
+    "threads": 4,
+    "train_start": "2016-01-01",
+    "train_end": "2017-01-01",
+    "cv_train_end": "2016-10-01",
+    "cv_validation_end": "2017-01-01",
+    "test_start": "2017-01-01",
+    "test_end": "2018-01-01",
+    "test_months": [
+      1,
+      4,
+      7,
+      10
+    ],
+    "test_first_day": 8,
+    "test_last_day": 14,
+    "minimum_episode_hours": 144,
+    "selection_metric": "mean of building means of seasonal NMAE",
+    "primary_report": "p90 of building means of seasonal NMAE, plus macro mean and median",
+    "target_role": "validation",
+    "scope": "Development verification of ordinary baselines only; no new method; 90 release test targets remain unopened in this run and are not presumed independent of earlier project work"
+  },
+  "files": {
+    "D:\\coral-forest-dg\\code_vkr\\tools\\run_notebook_cold_start.py": "3dbc15dc60db37e5b5d5146929062b69d76d1d450a9524d3639a475aaf6c91e9",
+    "D:\\coral-forest-dg\\code_vkr\\src\\vkr_energy\\cold_start.py": "e8feb363ca69414b3537c2929b041151db12bfa49e2522e7a14679fe516c7378",
+    "D:\\coral-forest-dg\\code_vkr\\src\\vkr_energy\\study\\common.py": "828b831605ae6d016662d7c1947d0e9b9815b9fc812d4c8d60051ccf5f5cdf19",
+    "D:\\coral-forest-dg\\code_vkr\\configs\\notebook_cold_start.json": "6fde22819901f561efff2a13fce60647d8687c1d91fcda312f94efdad9e1f246",
+    "D:\\coral-forest-dg\\code_vkr\\uv.lock": "35a144d8072fcd104560c3553dde7ea14e0a68652b1c4358541f958285f5089b",
+    "D:\\coral-forest-dg\\vkr\\notebook_cold_start_protocol.md": "b8d66d6d5d6197049de24890ac4e71e2deeea064415fd6e8847f2ed87b5028a5",
+    "D:\\coral-forest-dg\\code_vkr\\runs\\notebook_cold_start_v1\\input_notebook.ipynb": "646dcbae1b8b54e8f24dfaf71a98daf7b48b9f8300e181fb0645ac486689c5f3",
+    "D:\\coral-forest-dg\\code_vkr\\data\\notebook_shift\\yuan.zip": "fcfcecc3c5bf1f21cda059f12a1dd60e78f8cf460100f9e3e295c81835126dd8",
+    "D:\\coral-forest-dg\\code_vkr\\data\\notebook_shift\\yuan\\Cross_Building_Energy_Forecasting_v1.0\\data\\sample_assignment.csv": "761152c5026cad7886219e743618889525c84bf69dbed0e359e951c1947c6e61",
+    "D:\\coral-forest-dg\\code_vkr\\data\\notebook_shift\\yuan\\Cross_Building_Energy_Forecasting_v1.0\\data\\inputs\\electricity_raw.csv.gz": "0cea70602a224ce4452761270f3fd61225a0254054fcd29cfb929b981e5173d2",
+    "D:\\coral-forest-dg\\code_vkr\\data\\notebook_shift\\yuan\\Cross_Building_Energy_Forecasting_v1.0\\data\\inputs\\weather.csv.gz": "3dade9930e442bd8d46facdfe43cac4c97d4214193dfc1a530d4b0a6eb1b7059"
+  },
+  "packages": {
+    "numpy": "1.26.4",
+    "pandas": "2.3.3",
+    "catboost": "1.2.10",
+    "lightgbm": "4.6.0",
+    "pyarrow": "19.0.1",
+    "joblib": "1.6.0"
+  }
+}

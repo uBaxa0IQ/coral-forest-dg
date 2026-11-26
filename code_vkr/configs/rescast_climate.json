@@ -1,0 +1,30 @@
+{
+  "name": "Exploratory controlled climate transfer on ResCast-100K",
+  "seed": 11,
+  "final_seeds": [11, 29],
+  "axes": ["site"],
+  "horizons": [24],
+  "workers": 2,
+  "threads": 4,
+  "maximum_buildings_per_climate": 60,
+  "target_building_fraction": 0.25,
+  "minimum_target_buildings": 5,
+  "screen_rows": 30000,
+  "screen_rounds": 100,
+  "retain_candidates": 2,
+  "refine_rows": 80000,
+  "final_rows": 150000,
+  "maximum_rounds": 1000,
+  "early_stopping": 50,
+  "calibration_rounds": 100,
+  "inner_windows": [
+    {"train_end": "2007-05-01", "start": "2007-05-02", "end": "2007-07-01"},
+    {"train_end": "2007-07-01", "start": "2007-07-02", "end": "2007-10-01"}
+  ],
+  "train_end": "2007-10-01",
+  "train_days_per_month": 8,
+  "test_days_per_month": 4,
+  "test_start": "2007-10-01",
+  "hourly_interval_label": "end",
+  "interpretation": "New exploratory dataset, five climate domains on a metadata-selected subset of the first pinned shard. Forecast 24 hourly interval totals from a fixed midnight issue, using a causal 168h history and source-fitted native static categories. Test buildings excluded from both known/unseen conditions, both evaluated on Oct-Dec. Other shards remain unopened for later pre-registered confirmation. Not a numerical reproduction of the 15-minute neural benchmark."
+}

@@ -99,7 +99,7 @@ def prepare():
             ax.tick_params(axis="both", length=0, pad=6)
             ax.yaxis.set_major_locator(MaxNLocator(nbins=5))
             ax.yaxis.set_major_formatter(FuncFormatter(lambda val, pos: f"{val:.3f}".replace(".", ",")))
-            ax.set_ylabel("Выигрыш AUROC" if task == "classification" else "Нормированный\nвыигрыш")
+            ax.set_ylabel("Выигрыш AUROC" if task == "classification" else "Разность MSE /\nдисперсия отклика")
             base_name = "случайный лес" if panel == 0 else "градиентный бустинг"
             ax.set_title(f"{'а' if panel == 0 else 'б'}) Базовый ансамбль: {base_name}", loc="left", fontweight="bold", pad=11)
             ax.legend(frameon=False, fontsize=8.4, loc="best", handlelength=1, borderpad=.2)
