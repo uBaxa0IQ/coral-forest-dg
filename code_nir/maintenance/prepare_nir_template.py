@@ -34,14 +34,14 @@ SECTIONS = {'abstract.tex': '\\chapter*{РЕФЕРАТ}\n\n\\addcontentsline{toc
  'references.tex': '\\chapter*{СПИСОК ИСПОЛЬЗОВАННЫХ ИСТОЧНИКОВ}\n'
                    '\\addcontentsline{toc}{chapter}{СПИСОК ИСПОЛЬЗОВАННЫХ ИСТОЧНИКОВ}\n'}
 
-REPORT_SOURCE = '% Typesetting source: coursework report; chapter structure: NIR sample.\n\\input{preambula}\n\\usepackage{longtable,booktabs}\n\\input{metadata}\n\\hypersetup{hidelinks,pdftitle={Методы обучения ансамблей деревьев решений, устойчивых к сдвигу распределения табличных данных},pdfauthor={Журавлев Иван Дмитриевич}}\n\\setcounter{tocdepth}{1}\n\\setcounter{secnumdepth}{1}\n\\emergencystretch=1em\n\\newcommand{\\src}[1]{~\\cite{#1}}\n\\addto\\captionsrussian{\\renewcommand{\\bibname}{СПИСОК ИСПОЛЬЗОВАННЫХ ИСТОЧНИКОВ}}\n\\begin{document}\n\\input{title-final}\n\\setcounter{page}{2}\n\\include{manuscript/abstract}\n\\clearpage\n\\begin{center}\\LARGE\\bfseries\\MakeUppercase{СОДЕРЖАНИЕ}\\end{center}\n\\vspace*{-31mm}\n\\begingroup\\let\\contentsname\\relax\\tableofcontents\\endgroup\n\\include{manuscript/introduction}\n\\include{manuscript/problem}\n\\include{manuscript/methods}\n\\include{manuscript/experiment}\n\\include{manuscript/conclusion}\n\\include{manuscript/references}\n\\end{document}\n'
+REPORT_SOURCE = '% Typesetting source: coursework report; chapter structure: NIR sample.\n\\input{preambula}\n\\usepackage{longtable,booktabs}\n\\input{metadata}\n\\hypersetup{hidelinks,pdftitle={Методы обучения ансамблей деревьев решений, устойчивых к сдвигу распределения табличных данных},pdfauthor={Журавлев Иван Дмитриевич}}\n\\setcounter{tocdepth}{1}\n\\setcounter{secnumdepth}{1}\n\\emergencystretch=1em\n\\newcommand{\\src}[1]{~\\cite{#1}}\n\\addto\\captionsrussian{\\renewcommand{\\bibname}{СПИСОК ИСПОЛЬЗОВАННЫХ ИСТОЧНИКОВ}}\n\\begin{document}\n\\includepdf[pages=1,pagecommand={\\thispagestyle{empty}}]{title-page.pdf}\n\\setcounter{page}{2}\n\\include{manuscript/abstract}\n\\clearpage\n\\begin{center}\\LARGE\\bfseries\\MakeUppercase{СОДЕРЖАНИЕ}\\end{center}\n\\vspace*{-31mm}\n\\begingroup\\let\\contentsname\\relax\\tableofcontents\\endgroup\n\\include{manuscript/introduction}\n\\include{manuscript/problem}\n\\include{manuscript/methods}\n\\include{manuscript/experiment}\n\\include{manuscript/conclusion}\n\\include{manuscript/references}\n\\end{document}\n'
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--overwrite', action='store_true',
                         help='Replace the main file and sections with the empty structure.')
     args = parser.parse_args()
-    for name in ['metadata.tex', 'title-final.tex', 'images/bmstu-emblem.png']:
+    for name in ['metadata.tex', 'title-page.docx', 'title-page.pdf']:
         if not (REPORT / name).is_file():
             parser.error(f'Restore the preserved title asset first: {REPORT / name}')
     preamble = REPORT / 'preambula.tex'

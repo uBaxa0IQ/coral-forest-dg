@@ -1,6 +1,9 @@
 % Typesetting source: coursework report; chapter structure: NIR sample.
 \input{preambula}
 \usepackage{longtable,booktabs,placeins}
+\setlength{\LTleft}{0pt}
+\setlength{\LTright}{0pt plus 1fill}
+\setlength{\LTcapwidth}{\textwidth}
 \input{metadata}
 \hypersetup{hidelinks,pdftitle={Методы обучения ансамблей деревьев решений, устойчивых к сдвигу распределения табличных данных},pdfauthor={Журавлев Иван Дмитриевич}}
 \setcounter{tocdepth}{1}
@@ -9,13 +12,14 @@
 \newcommand{\src}[1]{~\cite{#1}}
 \addto\captionsrussian{\renewcommand{\bibname}{СПИСОК ИСПОЛЬЗОВАННЫХ ИСТОЧНИКОВ}}
 \begin{document}
-\input{title-final}
+\includepdf[pages=1,pagecommand={\thispagestyle{empty}}]{title-page.pdf}
 \setcounter{page}{2}
 \include{manuscript/abstract}
-\clearpage
-\begin{center}\LARGE\bfseries\MakeUppercase{СОДЕРЖАНИЕ}\end{center}
-\vspace*{-31mm}
-\begingroup\let\contentsname\relax\tableofcontents\endgroup
+\chapter*{СОДЕРЖАНИЕ}
+\makeatletter
+\@starttoc{toc}
+\makeatother
+\include{manuscript/abbreviations}
 \include{manuscript/introduction}
 \include{manuscript/problem}
 \include{manuscript/methods}

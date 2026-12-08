@@ -117,15 +117,11 @@ def prepare():
             if not np.isclose(real.loc[method, context], expected, rtol=0, atol=1e-12):
                 raise ValueError("Real means differ from saved summary")
     row_end = " " + chr(92) * 2
-    lines = [r"\begin{table}[htbp]", r"\caption{Средний AUROC на целевых штатах}", r"\label{tab:study-real}", r"\centering", r"\begin{tabularx}{\textwidth}{|X|c|c|}", r"\hline", "Метод & ACS Income & ACS Public Coverage" + row_end, r"\hline"]
+    lines = [r"\begin{table}[htbp]", r"\caption{Средние значения AUROC по целевым штатам}", r"\label{tab:study-real}", r"\centering", r"\begin{tabularx}{\textwidth}{|X|c|c|}", r"\hline", r"\tablehead{Метод} & \tablehead{ACS Income} & \tablehead{ACS Public Coverage}" + row_end, r"\hline"]
     for method in ["rf", "hist_gbdt", "irf", "crf", "meta", "anchor"]:
         cells = []
         for context in ["acs_income", "acs_public_coverage"]:
-            val = real.loc[method, context]
-            cell = number(val)
-            if np.isclose(val, real.loc[["rf", "hist_gbdt", *METHODS["classification"]], context].max()):
-                cell = r"\textbf{" + cell + "}"
-            cells.append(cell)
+            cells.append(number(real.loc[method, context]))
         lines.extend([NAMES[method] + " & " + " & ".join(cells) + row_end, r"\hline"])
     lines.extend([r"\end{tabularx}", r"\end{table}", ""])
     (GENERATED / "study_real_table.tex").write_text("\n".join(lines), encoding="utf-8")

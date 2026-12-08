@@ -27,7 +27,7 @@ FIELDS = {
     "trees_per_forest": "Деревьев в отдельном лесе",
     "sampling_ratio": "Относительный объём подвыборки",
     "alpha": r"$\alpha$", "beta": r"$\beta$",
-    "use_mmd": "Учёт MMD", "use_accuracy": "Учёт точности",
+    "use_mmd": "Учёт MMD", "use_accuracy": "Учёт доли правильных ответов",
     "feature_masking": "Исключение использованных признаков",
     "strength": r"Вес доменного критерия $s$", "max_bins": "Максимум интервалов на признак",
     "gamma": r"$\gamma$", "num_boost_round": "Число итераций",
@@ -103,10 +103,10 @@ def main():
 
     lines = [r"\begingroup", r"\setlength{\tabcolsep}{5pt}",
              r"\begin{longtable}{|>{\RaggedRight\arraybackslash}p{.22\textwidth}|>{\RaggedRight\arraybackslash}p{.73\textwidth}|}",
-             r"\caption{Значения, встречающиеся в наборах конфигураций}\label{tab:app-search}\\",
-             r"\hline Метод & Параметры и значения \\ \hline", r"\endfirsthead",
-             r"\multicolumn{2}{r}{Продолжение таблицы~\thetable}\\",
-             r"\hline Метод & Параметры и значения \\ \hline", r"\endhead",
+             r"\caption{Значения гиперпараметров в рассматриваемых конфигурациях}\label{tab:app-search}\\",
+             r"\hline \tablehead{Метод} & \tablehead{Параметры и значения} \\ \hline", r"\endfirsthead",
+             r"\multicolumn{2}{l}{Продолжение таблицы~\thetable}\\",
+             r"\hline \tablehead{Метод} & \tablehead{Параметры и значения} \\ \hline", r"\endhead",
              r"\hline\endfoot"]
     for method, name in METHODS.items():
         if method == "directional_era":

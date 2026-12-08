@@ -4,7 +4,7 @@
 \usepackage[utf8]{inputenc}
 \usepackage[english,russian]{babel}
 \usepackage{amssymb,amsfonts,amsmath,mathtext,enumerate,float}
-\usepackage[numbers,sort&compress]{natbib}
+\usepackage[numbers,sort]{natbib}
 \usepackage{pgfplots}
 \usepackage{tikz}
 \usetikzlibrary{shapes.geometric, arrows, arrows.meta, positioning, calc, er, shadows, decorations.pathreplacing, shapes.multipart, fit, patterns}
@@ -34,6 +34,7 @@
 % Компактные таблицы (имена типов не с «C», чтобы не конфликтовать с array)
 \newcolumntype{Y}[1]{>{\RaggedRight\arraybackslash}p{#1}}
 \newcolumntype{Z}[1]{>{\ttfamily\footnotesize\RaggedRight\arraybackslash}p{#1}}
+\newcommand{\tablehead}[1]{\multicolumn{1}{|c|}{#1}}
 
 \usepackage[figure,table]{totalcount}
 \usepackage{lastpage}
@@ -50,26 +51,44 @@
 \renewcommand\large{\@setfontsize\large{16pt}{20}}
 \makeatother
 \RequirePackage{titlesec}
-\titleformat{\chapter}[block]{\hspace{\parindent}\large\bfseries}{\thechapter}{0.5em}{\large\bfseries\raggedright}
-\titleformat{name=\chapter,numberless}[block]{\hspace{\parindent}}{}{0pt}{\large\bfseries\centering}
+\titleformat{\chapter}[block]{\hspace{\parindent}\large\bfseries}{\thechapter}{0.5em}{\large\bfseries\raggedright\hyphenpenalty=10000}
+\titleformat{name=\chapter,numberless}[block]{\large\bfseries\centering}{}{0pt}{}
 \titleformat{\section}[block]{\hspace{\parindent}\large\bfseries}{\thesection}{0.5em}{\large\bfseries\raggedright}
 \titleformat{\subsection}[block]{\hspace{\parindent}\large\bfseries}{\thesubsection}{0.5em}{\large\bfseries\raggedright}
 \titleformat{\subsubsection}[block]{\hspace{\parindent}\large\bfseries}{\thesubsection}{0.5em}{\large\bfseries\raggedright}
-\titlespacing{\chapter}{12.5mm}{-22pt}{10pt}
+\titlespacing{\chapter}{0pt}{0pt}{12pt}
 \titlespacing{\section}{12.5mm}{10pt}{10pt}
 \titlespacing{\subsection}{12.5mm}{10pt}{10pt}
 \titlespacing{\subsubsection}{12.5mm}{10pt}{10pt}
 
 \makeatletter
 \renewcommand{\@biblabel}[1]{#1.}
+\def\ps@plain{%
+    \let\@mkboth\@gobbletwo
+    \let\@oddhead\@empty
+    \let\@evenhead\@empty
+    \def\@oddfoot{\normalfont\hfil\makebox[0pt][c]{\hspace*{-15mm}\thepage}\hfil}%
+    \let\@evenfoot\@oddfoot
+}
 \makeatother
 
 \geometry{left=30mm}
-\geometry{right=10mm}
+\geometry{right=15mm}
 \geometry{top=20mm}
 \geometry{bottom=20mm}
 
 \onehalfspacing
+\counterwithout{table}{chapter}
+\clubpenalty=10000
+\widowpenalty=10000
+\postdisplaypenalty=10000
+
+\AddToHook{cmd/normalsize/after}{%
+    \setlength{\abovedisplayskip}{\baselineskip}%
+    \setlength{\belowdisplayskip}{\baselineskip}%
+    \setlength{\abovedisplayshortskip}{\abovedisplayskip}%
+    \setlength{\belowdisplayshortskip}{\belowdisplayskip}%
+}
 
 \renewcommand{\theenumi}{\arabic{enumi}}
 \renewcommand{\labelenumi}{\arabic{enumi})}
@@ -84,10 +103,12 @@
 \addto\captionsrussian{\renewcommand{\figurename}{Рисунок}}
 \addto\captionsrussian{\renewcommand{\lstlistingname}{Листинг}}
 \DeclareCaptionLabelSeparator{dash}{~---~}
-\captionsetup{labelsep=dash}
+\DeclareCaptionFont{reportcaption}{\setstretch{1}\hyphenpenalty=10000}
+\captionsetup{labelsep=dash,font=reportcaption}
 
 \captionsetup[figure]{justification=centering,labelsep=dash}
 \captionsetup[table]{labelsep=dash,justification=raggedright,singlelinecheck=false,width=\textwidth}
+\captionsetup[longtable]{justification=raggedright,singlelinecheck=false}
 \captionsetup[lstlisting]{labelsep=dash,justification=raggedright,singlelinecheck=false,width=\textwidth}
 
 \graphicspath{{images/}}
@@ -115,8 +136,6 @@
 }
 
 \pgfplotsset{compat=1.18, width=0.85\linewidth, height=0.5\columnwidth}
-
-\linespread{1.3}
 
 \parindent=1.25cm
 

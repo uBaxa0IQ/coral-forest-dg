@@ -64,15 +64,12 @@ def main():
     table = summary.xs("tuned", level="variant")["rmse"].unstack("dataset").loc[METHODS]
     assert set(table.columns) == {"beijing_pm25", "appliances"} and np.isfinite(table.to_numpy()).all()
     end = " " + chr(92)*2
-    text = [r"\begin{table}[H]", r"\caption{Средний RMSE на реальных регрессионных задачах}", r"\label{tab:study-real-regression}", r"\centering", r"\begin{tabularx}{\textwidth}{|X|c|c|}", r"\hline", r"Метод & \shortstack{Beijing PM2.5\\мкг/м$^3$} & \shortstack{Appliances\\Вт$\cdot$ч}"+end, r"\hline"]
+    text = [r"\begin{table}[H]", r"\caption{Средняя RMSE в задачах регрессии на реальных данных}", r"\label{tab:study-real-regression}", r"\centering", r"\begin{tabularx}{\textwidth}{|X|c|c|}", r"\hline", r"\tablehead{Метод} & \tablehead{\shortstack{Beijing PM2.5\\мкг/м$^3$}} & \tablehead{\shortstack{Appliances\\Вт$\cdot$ч}}"+end, r"\hline"]
     for method, name in zip(METHODS,NAMES):
         cells=[]
         for ds in ["beijing_pm25", "appliances"]:
             val=table.loc[method,ds]
-            cell=f"{val:.3f}".replace(".",",")
-            if np.isclose(val,table[ds].min(),rtol=0,atol=1e-12):
-                cell=r"\textbf{"+cell+"}"
-            cells.append(cell)
+            cells.append(f"{val:.3f}".replace(".",","))
         text.extend([name+" & "+" & ".join(cells)+end,r"\hline"])
     text.extend([r"\end{tabularx}",r"\end{table}",""])
     OUT.mkdir(exist_ok=True)

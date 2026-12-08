@@ -1,9 +1,19 @@
 \begingroup
 \renewcommand{\bibsection}{\chapter*{\bibname}}
-\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\setlength{\bibsep}{0pt}
+\makeatletter
+\let\ReportBibSetup\@bibsetup
+\renewcommand{\@bibsetup}[1]{%
+    \ReportBibSetup{#1}%
+    \setlength{\leftmargin}{0pt}%
+    \setlength{\itemindent}{\dimexpr 12.5mm+\labelwidth+\labelsep\relax}%
+    \def\makelabel##1{##1\hfil}%
+}
+\makeatother
 \begin{thebibliography}{99}
 \addcontentsline{toc}{chapter}{СПИСОК ИСПОЛЬЗОВАННЫХ ИСТОЧНИКОВ}
-\RaggedRight
+\raggedright
+\interlinepenalty=10000
 
 \bibitem{trees_tabular}
 Grinsztajn L., Oyallon E., Varoquaux G.
