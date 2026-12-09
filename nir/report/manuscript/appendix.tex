@@ -5,6 +5,18 @@
 \addtocontents{toc}{\protect\renewcommand{\protect\cftchappresnum}{Приложение~}}
 \addtocontents{toc}{\protect\renewcommand{\protect\cftchapaftersnum}{~(справочное)}}
 \addtocontents{toc}{\protect\setlength{\protect\cftchapnumwidth}{56mm}}
+\ifdefined\NirPrintSlides
+    \chapter{Презентация}
+    \label{app:slides}
+    \begingroup
+    \pdfximage{\NirPrintSlides}
+    \edef\NirSlideCount{\the\pdflastximagepages}
+    \foreach \NirSlideIndex in {1,...,\NirSlideCount}{%
+        \noindent\includegraphics[page=\NirSlideIndex,width=\textwidth]{\NirPrintSlides}\par
+        \ifodd\NirSlideIndex\relax\smallskip\else\newpage\fi
+    }
+    \endgroup
+\fi
 \chapter{Условия проведения исследования}
 \label{app:research}
 
@@ -101,6 +113,7 @@ $\mathbb{I}$ --- индикатор.
 \par\endgroup
 
 \section{Оценка качества и вклад механизмов}
+\label{sec:app-statistics}
 
 Метрики рассчитывают по каждому целевому домену. В синтетических задачах парные выигрыши из формулы~\eqref{eq:study-baseline-gain} усредняют с равными весами по трём целевым доменам и двум начальным состояниям генератора. Индивидуальный 95\%-й доверительный интервал Стьюдента равен
 \begin{equation}
