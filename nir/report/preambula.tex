@@ -56,7 +56,8 @@
 \titleformat{\section}[block]{\hspace{\parindent}\large\bfseries}{\thesection}{0.5em}{\large\bfseries\raggedright}
 \titleformat{\subsection}[block]{\hspace{\parindent}\large\bfseries}{\thesubsection}{0.5em}{\large\bfseries\raggedright}
 \titleformat{\subsubsection}[block]{\hspace{\parindent}\large\bfseries}{\thesubsection}{0.5em}{\large\bfseries\raggedright}
-\titlespacing{\chapter}{0pt}{0pt}{12pt}
+% Compensate for the vertical space titlesec adds at the top of a chapter page.
+\titlespacing{\chapter}{0pt}{-8.5mm}{12pt}
 \titlespacing{\section}{12.5mm}{10pt}{10pt}
 \titlespacing{\subsection}{12.5mm}{10pt}{10pt}
 \titlespacing{\subsubsection}{12.5mm}{10pt}{10pt}
@@ -71,6 +72,7 @@
     \let\@evenfoot\@oddfoot
 }
 \makeatother
+\pagestyle{plain}
 
 \geometry{left=30mm}
 \geometry{right=15mm}
