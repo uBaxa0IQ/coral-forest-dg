@@ -13,7 +13,12 @@
 \addto\captionsrussian{\renewcommand{\bibname}{СПИСОК ИСПОЛЬЗОВАННЫХ ИСТОЧНИКОВ}}
 \begin{document}
 \includepdf[pages=1,pagecommand={\thispagestyle{empty}}]{title-page.pdf}
-\setcounter{page}{2}
+\ifdefined\NirPrintSlides
+    % Page 2 is the assignment inserted by hand after printing.
+    \setcounter{page}{3}
+\else
+    \setcounter{page}{2}
+\fi
 \include{manuscript/abstract}
 \chapter*{СОДЕРЖАНИЕ}
 \makeatletter
