@@ -7,16 +7,27 @@
 % File names and variable names use Latin characters.
 \DeclareUrlCommand{\nirpath}{\def\UrlFont{\fontencoding{OT1}\ttfamily\selectfont}}
 \ifdefined\NirPrintSlides
+    \begin{landscape}
     \chapter[\texorpdfstring{}{ПРИЛОЖЕНИЕ А}]{Презентация}
     \label{app:slides}
     \begingroup
     \pdfximage{\NirPrintSlides}
     \edef\NirSlideCount{\the\pdflastximagepages}
     \foreach \NirSlideIndex in {1,...,\NirSlideCount}{%
-        \noindent\includegraphics[page=\NirSlideIndex,width=\textwidth]{\NirPrintSlides}\par
-        \ifodd\NirSlideIndex\relax\smallskip\else\newpage\fi
+        \ifnum\NirSlideIndex=1\relax
+            \def\NirSlideWidth{.79\linewidth}%
+        \else
+            \newpage
+            \def\NirSlideWidth{\linewidth}%
+        \fi
+        \vspace*{\fill}
+        \noindent\makebox[\linewidth][c]{%
+            \includegraphics[page=\NirSlideIndex,width=\NirSlideWidth]{\NirPrintSlides}%
+        }\par
+        \vspace*{\fill}
     }
     \endgroup
+    \end{landscape}
 \fi
 \chapter[\texorpdfstring{}{ПРИЛОЖЕНИЕ \ifdefined\NirPrintSlides Б\else А\fi}]{Условия проведения исследования}
 \label{app:research}
